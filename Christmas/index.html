@@ -8,6 +8,8 @@
 <title>Merry Christmas · 星尘圣诞树</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
 <style>
     :root {
@@ -584,6 +586,13 @@
     }
 }
 </script>
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/build/three.module.js">
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js">
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/RenderPass.js">
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js">
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/ShaderPass.js">
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/postprocessing/Pass.js">
+<link rel="modulepreload" href="https://unpkg.com/three@0.160.0/examples/jsm/environments/RoomEnvironment.js">
 </head>
 <body>
 
@@ -3515,7 +3524,10 @@ function animate() {
 
     mainGroup.rotation.x = STATE.rotation.x;
     mainGroup.rotation.y = STATE.rotation.y;
-    mainGroup.updateMatrixWorld();
+    /* v10.1: renderer.render() already refreshes world matrices. Only the
+       FOCUS layout reads mainGroup.matrixWorld before rendering, so skip the
+       duplicate recursive update in every other mode. */
+    if (STATE.mode === 'FOCUS') mainGroup.updateMatrixWorld();
 
     updateFocusLayout();
     for (const o of orbiters) o.update(dt, focusCtx, camera);
