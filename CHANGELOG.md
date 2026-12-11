@@ -4,11 +4,13 @@
 
 ---
 
-## [Unreleased] — 全站页面统一美化（Skill: UI Optimizer Team）
+## [10.2] — 全站页面统一美化（Skill: UI Optimizer Team）
 
 **日期**：2026-12-11
+**发布提交**：`b7158bb`
 **基线提交**：`99bedab`（v10.1 圣诞页性能优化）
 **类型**：视觉统一化 + 可达性核验（零功能变更）
+**发布**：Git tag `v10.2` 与 GitHub Release `v10.2`
 
 ### 概述
 
