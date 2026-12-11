@@ -1,15 +1,15 @@
 /* v8.3 polish layer — 统一视觉增强，不改业务结构 */
 :root{
   --pl-radius-sm:10px; --pl-radius:16px; --pl-radius-lg:22px;
-  --pl-ring:0 0 0 3px rgba(255,95,162,.28);
-  --pl-ring-dark:0 0 0 3px rgba(255,122,180,.32);
+  --pl-ring:0 0 0 3px rgba(198,46,108,.28);
+  --pl-ring-dark:0 0 0 3px rgba(232,121,159,.32);
   --pl-ease:cubic-bezier(.22,1,.36,1);
   --pl-dur:.22s;
 }
 html{ -webkit-text-size-adjust:100%; text-rendering:optimizeLegibility; scroll-behavior:smooth; }
 body{ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
-::selection{ background:var(--accent-wash,rgba(255,95,162,.16)); color:inherit; }
-[data-theme=dark] ::selection{ background:rgba(255,122,180,.28); }
+::selection{ background:var(--accent-wash,rgba(198,46,108,.16)); color:inherit; }
+[data-theme=dark] ::selection{ background:rgba(232,121,159,.28); }
 
 /* 统一焦点可见性，键盘可达 */
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
@@ -39,13 +39,13 @@ img{ background:transparent; }
 *::-webkit-scrollbar{ width:10px; height:10px; }
 *::-webkit-scrollbar-track{ background:transparent; }
 *::-webkit-scrollbar-thumb{
-  background:var(--accent-line,rgba(255,95,162,.35)); border-radius:999px;
+  background:var(--accent-line,rgba(198,46,108,.35)); border-radius:999px;
   border:2px solid transparent; background-clip:padding-box;
 }
-*::-webkit-scrollbar-thumb:hover{ background:var(--accent,rgba(255,95,162,.6)); background-clip:padding-box; }
-[data-theme=dark] *::-webkit-scrollbar-thumb{ background:rgba(255,122,180,.34); background-clip:padding-box; }
-[data-theme=dark] *::-webkit-scrollbar-thumb:hover{ background:rgba(255,122,180,.55); background-clip:padding-box; }
-html{ scrollbar-width:thin; scrollbar-color:var(--accent-line,rgba(255,95,162,.35)) transparent; }
+*::-webkit-scrollbar-thumb:hover{ background:var(--accent,rgba(198,46,108,.6)); background-clip:padding-box; }
+[data-theme=dark] *::-webkit-scrollbar-thumb{ background:rgba(232,121,159,.34); background-clip:padding-box; }
+[data-theme=dark] *::-webkit-scrollbar-thumb:hover{ background:rgba(232,121,159,.55); background-clip:padding-box; }
+html{ scrollbar-width:thin; scrollbar-color:var(--accent-line,rgba(198,46,108,.35)) transparent; }
 
 /* 标题与正文可读性微调 */
 h1,h2,h3,h4{ text-wrap:balance; }
@@ -62,8 +62,8 @@ button,.btn,[role=button]{ min-height:36px; }
 }
 
 /* 移动端细节 */
-@media (max-width:640px){
-  body{ padding-left:12px; padding-right:12px; }
+@media (max-width:720px){
+  body{ padding-left:var(--gutter); padding-right:var(--gutter); }
   h1{ letter-spacing:.01em; }
 }
 

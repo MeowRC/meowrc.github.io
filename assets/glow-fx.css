@@ -18,7 +18,7 @@
 /* Even the custom properties are scoped to the marker, so on a device that
    fails the capability check this stylesheet has literally zero effect. */
 html[data-glow="on"] {
-  --glow-pink: 255, 95, 162;
+  --glow-pink: 198, 46, 108;
   --glow-lilac: 186, 140, 255;
 }
 
@@ -100,7 +100,7 @@ html[data-glow="on"][data-theme="dark"] .project,
 html[data-glow="on"][data-theme="dark"] .post,
 html[data-glow="on"][data-theme="dark"] .contact {
   background-image: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%),
-    rgba(255, 122, 180, .17), transparent 62%);
+    rgba(232, 121, 159, .17), transparent 62%);
 }
 
 /* ------------------------------------------------------------ hover bloom */
