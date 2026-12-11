@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>404 · 页面走丢了</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --bg: #ffffff;
+    --pink: #ff6fae;
+    --pink-deep: #ff4d94;
+    --violet: #b45cf0;
+    --text: #1f1520;
+    --muted: #8a7583;
+  }
+
+  html, body { margin: 0; min-height: 100%; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 32px 20px;
+    overflow-x: hidden;
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background-color: var(--bg);
+    /* 细网格线条 */
+    background-image:
+      radial-gradient(900px 520px at 50% -10%, rgba(255, 111, 174, .10), transparent 65%),
+      linear-gradient(rgba(255, 111, 174, .09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 111, 174, .09) 1px, transparent 1px);
+    background-size: 100% 100%, 88px 88px, 88px 88px;
+  }
+
+  /* ---------- 背景漂浮线条 ---------- */
+  .lines {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .line {
+    position: absolute;
+    display: block;
+    height: 1.5px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255, 111, 174, .65), rgba(180, 92, 240, .35), transparent);
+    animation: drift 9s ease-in-out infinite;
+  }
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0);      opacity: .3; }
+    50%      { transform: translate(16px, -20px); opacity: .85; }
+  }
+
+  /* ---------- 内容 ---------- */
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    text-align: center;
+    animation: rise .9s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* 大号 404 */
+  .code {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -.03em;
+    font-size: clamp(96px, 22vw, 210px);
+    filter: drop-shadow(0 18px 42px rgba(255, 111, 174, .35));
+    transition: transform .35s ease-out;
+    will-change: transform;
+  }
+  .digit {
+    display: inline-block;
+    background: linear-gradient(180deg, var(--pink-deep) 0%, var(--pink) 45%, var(--violet) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: float 4.5s ease-in-out infinite;
+  }
+  .d1 { animation-delay: 0s; }
+  .d2 { animation-delay: .22s; }
+  .d3 { animation-delay: .44s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+  }
+
+  /* 中间那个 0 背后的旋转光晕 */
+  .d2 { position: relative; }
+  .d2::after {
+    content: "";
+    position: absolute;
+    inset: 14% 2%;
+    z-index: -1;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent, rgba(255, 111, 174, .8), rgba(180, 92, 240, .5), transparent 60%);
+    filter: blur(28px);
+    opacity: .7;
+    animation: spin 5s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* 文案 */
+  h1 {
+    margin: 4px 0 0;
+    font-size: clamp(20px, 3.4vw, 28px);
+    letter-spacing: .06em;
+    font-weight: 700;
+  }
+  .desc {
+    margin: 16px auto 0;
+    max-width: 32em;
+    font-size: clamp(14px, 1.7vw, 16px);
+    line-height: 1.85;
+    color: var(--muted);
+  }
+
+  /* 按钮 */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 38px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 28px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .3s ease, background .3s ease;
+  }
+  .btn-primary {
+    color: #fff;
+    background: linear-gradient(135deg, var(--pink-deep), var(--violet));
+    box-shadow: 0 12px 30px -12px rgba(255, 77, 148, .75);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 42px -14px rgba(255, 77, 148, .9);
+  }
+  .btn-ghost {
+    color: #a04a78;
+    background: rgba(255, 255, 255, .7);
+    border-color: rgba(255, 111, 174, .45);
+  }
+  .btn-ghost:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 111, 174, .10);
+  }
+
+  .tip {
+    margin: 30px 0 0;
+    font-size: 13px;
+    letter-spacing: .05em;
+    color: #b39aa8;
+  }
+  .tip span {
+    color: var(--pink-deep);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  /* 尊重系统的"减少动效"设置 */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="lines" id="lines" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <div class="code" aria-hidden="true">
+      <span class="digit d1">4</span>
+      <span class="digit d2">0</span>
+      <span class="digit d3">4</span>
+    </div>
+
+    <h1>页面走丢了</h1>
+    <p class="desc">
+      你要找的页面可能已被移动、删除,或者从来没有存在过。<br />
+      检查一下网址是否正确,或者从下面重新出发。
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="/">回到首页</a>
+      <button class="btn btn-ghost" type="button" id="backBtn">返回上一页</button>
+    </div>
+
+    <p class="tip"><span id="countdown">15</span> 秒后自动返回首页</p>
+  </main>
+
+<script>
+  /* ---------- 生成随机漂浮线条 ---------- */
+  (function () {
+    const box = document.getElementById('lines');
+    const frag = document.createDocumentFragment();
+
+    for (let i = 0; i < 18; i++) {
+      const l = document.createElement('i');
+      l.className = 'line';
+      const w = 40 + Math.random() * 150;
+      l.style.cssText =
+        'left:' + (Math.random() * 100).toFixed(2) + '%;' +
+        'top:' + (Math.random() * 100).toFixed(2) + '%;' +
+        'width:' + w.toFixed(0) + 'px;' +
+        'rotate:' + (Math.random() * 180 - 90).toFixed(1) + 'deg;' +
+        'animation-duration:' + (7 + Math.random() * 7).toFixed(2) + 's;' +
+        'animation-delay:' + (-Math.random() * 8).toFixed(2) + 's;';
+      frag.appendChild(l);
+    }
+    box.appendChild(frag);
+  })();
+
+  /* ---------- 鼠标视差 ---------- */
+  (function () {
+    const code = document.querySelector('.code');
+    if (!code || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    window.addEventListener('mousemove', function (e) {
+      const x = e.clientX / window.innerWidth - 0.5;
+      const y = e.clientY / window.innerHeight - 0.5;
+      code.style.transform = 'translate(' + (-x * 16).toFixed(1) + 'px,' + (-y * 12).toFixed(1) + 'px)';
+    });
+  })();
+
+  /* ---------- 返回上一页 ---------- */
+  document.getElementById('backBtn').addEventListener('click', function () {
+    if (history.length > 1) history.back();
+    else location.href = '/';
+  });
+
+  /* ---------- 倒计时自动跳转(不需要可删除这段) ---------- */
+  (function () {
+    let left = 15;
+    const el = document.getElementById('countdown');
+    const timer = setInterval(function () {
+      left--;
+      el.textContent = left;
+      if (left <= 0) {
+        clearInterval(timer);
+        location.href = '/';
+      }
+    }, 1000);
+
+    // 用户有操作时取消自动跳转
+    ['click', 'keydown', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, function () {
+        clearInterval(timer);
+        document.querySelector('.tip').textContent = '已取消自动跳转';
+      }, { once: true });
+    });
+  })();
+</script>
+</body>
+</html>
