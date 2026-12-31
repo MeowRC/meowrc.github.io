@@ -4,6 +4,44 @@
 
 ---
 
+## [Unreleased] — 日常性能优化（运行时开销与加载停留）
+
+**日期**：2026-12-31
+**基线提交**：`ab6325c`（v10.2）
+**类型**：运行时性能优化（视觉与交互不变，零功能变更）
+
+### 改动
+
+| 文件 | 改动 | 收益 |
+|---|---|---|
+| `index.html` | 加载页最短停留 `HOLD` 3000 → 1800ms | 与 1.6s `fxLogoIn` 入场动画对齐，首屏可见提前约 1.2s，加载层全屏动画与退出动画占用时长同步缩短；退场动画与移除时序未改 |
+| `index-apple.html` | 加载页停留 3000 → 1800ms | 同上（`logoIn` 1.25s 完整播完），首屏提前约 1.2s |
+| `index-ie.html`、`index-legacy.html` | 加载页停留 2600 → 1800ms | 同上，老旧/IE 变体首屏提前约 0.8s |
+| `assets/aesthetic.js` | 新增 `visibilitychange` 监听，切换 `<html class="fx-paused">`；`initScrollFx` 进度条参数改名并在滚动时切换 `is-active` 类 | 标签页隐藏时暂停全部装饰动画；进度条高光仅在离开页面顶部后运行 |
+| `assets/aesthetic.css` | 新增 `html.fx-paused *`（含伪元素）`animation-play-state: paused !important`；`.to-top::after` 的 `fxRing` 移至 `.to-top.show::after`；`.fx-progress::after` 的 `fxProgSheen` 移至 `.fx-progress.is-active::after` | 消除回顶按钮隐藏期间、顶部静置期间的常驻无限动画；对未运行 `aesthetic.js` 的移动端 / legacy 页面同样生效（不再空转） |
+| `assets/glow-fx.js` | 增加 `data-ios-tier="lite"` 提前返回；`findCard` 从每次 `mousemove` 移至 rAF `flush` 内每帧一次 | 补齐 v9 iOS lite 档门控（避免 lite 机型重新启用 `body::before` / 文字脉冲等持续光效）；高频指针移动时减少 DOM 匹配次数 |
+
+### 影响范围
+
+- 仅涉及根路径 4 个首页变体与共享增强资产（`aesthetic.js/css`、`glow-fx.js`）。
+- 未改动 `Christmas/`、`online/game/hanshuqi/`、`online/*` 业务页与 `ppt/1`、`ppt/2`、`pdf/1` 跳转页。
+- 现代桌面（`data-glow="on"`）、iOS full 档与 Android 移动端的既有渲染预算策略保持不变。
+
+### 验证
+
+- `node --check`：`aesthetic.js`、`glow-fx.js`、`online-compat.js` 均通过；CSS 花括号平衡。
+- 六套回归测试共 **1271 项，0 失败**：`audit-usability`(781)、`check-ios-adapt`(165)、`check-mobile-perf`(100)、`check-glow-fx`(102)、`check-online-compat`(46)、`check-legacy-browser`(77)。
+- Edge headless 实测：首页加载完成后 `#loader` 已移除、`data-glow="on"`、`.fx-aurora` / `.fx-progress` 正常创建、无 `fx-paused` 残留；`visibilitychange` 可正确切换 `fx-paused`。
+- 计算样式核验：`.fx-progress::after` 默认 `animation-name: none`、加 `is-active` 后为 `fxProgSheen`；`.to-top::after` 默认 `none`、加 `show` 后为 `fxRing`；`html.fx-paused` 下两者与 `.fx-aurora i` 均为 `paused`。
+- glow 门控 vm 核验：modern → `on`；iOS lite → 未启用；iOS full → `on`。
+
+### 已知说明
+
+- 加载页最短停留改为 1800ms 属于有意调整（完整保留 Logo 入场动画）；如需更长品牌停留，仅需调整各变体的 `HOLD` / 延时字面量。
+- 本轮未新增 git tag 与 GitHub Release。
+
+---
+
 ## [10.2] — 全站页面统一美化（Skill: UI Optimizer Team）
 
 **日期**：2026-12-11

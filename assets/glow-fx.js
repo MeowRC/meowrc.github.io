@@ -15,6 +15,9 @@
   /* 1) Never override the v8.4 Fix legacy fallback. */
   if (r.getAttribute('data-compat') === 'legacy') return;
 
+  /* 1a) iOS lite tier (v9) strips every continuous animation; keep it off. */
+  if (r.getAttribute('data-ios-tier') === 'lite') return;
+
   /* 1b) Android mobile uses the reduced rendering budget (v8.7): skip the
          GPU-heavy light layer entirely; mobile-perf.css handles the visuals. */
   if (r.getAttribute('data-perf') === 'mobile') return;
@@ -60,7 +63,7 @@
   var fine = mq('(pointer: fine)');
   var CARD_SELECTOR = '.card,.dl-card,.hub-card,.project,.post,.contact';
   var pending = false;
-  var px = 50, py = 22, card = null, cx = 0, cy = 0;
+  var px = 50, py = 22, card = null, cx = 0, cy = 0, lastTarget = null;
 
   function matches(el, selector) {
     if (!el || el.nodeType !== 1) return false;
@@ -80,6 +83,7 @@
 
   function flush() {
     pending = false;
+    if (lastTarget) card = findCard(lastTarget);
     r.style.setProperty('--px', px + '%');
     r.style.setProperty('--py', py + '%');
     if (card && card.style && card.style.setProperty) {
@@ -97,7 +101,7 @@
       py = (e.clientY / (w.innerHeight || 1) * 100).toFixed(2);
       cx = e.clientX;
       cy = e.clientY;
-      card = findCard(e.target);
+      lastTarget = e.target;
       if (!pending) {
         pending = true;
         w.requestAnimationFrame(flush);
