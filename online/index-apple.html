@@ -69,61 +69,18 @@
 
 <script>
 (function () {
-  var OVERRIDE_TTL = 6 * 60 * 60 * 1000;
+  /* 默认白天模式：仅读取用户手动选择，不再按时间/系统自动切换 */
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('themePref');
+    if (saved === 'dark' || saved === 'light') theme = saved;
+  } catch (e) {}
 
-  function autoTheme() {
-    try {
-      var h = new Date().getHours();
-      return (h >= 6 && h < 18) ? 'light' : 'dark';
-    } catch (e) {
-      try {
-        return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      } catch (err) {
-        return 'light';
-      }
-    }
+  try {
+    document.documentElement.dataset.theme = theme;
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', theme);
   }
-
-  function hasManualOverride() {
-    try {
-      var stored = localStorage.getItem('theme');
-      var at = parseInt(localStorage.getItem('themeAt') || '0', 10);
-      return (stored === 'dark' || stored === 'light') &&
-             (Date.now() - at < OVERRIDE_TTL);
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function resolveTheme() {
-    if (hasManualOverride()) {
-      try { return localStorage.getItem('theme'); } catch (e) {}
-    }
-    return autoTheme();
-  }
-
-  function setThemeAttr(val) {
-    try {
-      document.documentElement.dataset.theme = val;
-    } catch (e) {
-      document.documentElement.setAttribute('data-theme', val);
-    }
-  }
-  function getThemeAttr() {
-    var el = document.documentElement;
-    try {
-      if (el.dataset && el.dataset.theme) return el.dataset.theme;
-    } catch (e) {}
-    return el.getAttribute('data-theme');
-  }
-
-  setThemeAttr(resolveTheme());
-
-  setInterval(function () {
-    if (hasManualOverride()) return;
-    var next = autoTheme();
-    if (getThemeAttr() !== next) setThemeAttr(next);
-  }, 60000);
 })();
 </script>
 
@@ -171,8 +128,7 @@
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.content = next === 'dark' ? '#14121a' : '#fdfbfc';
       try {
-        localStorage.setItem('theme', next);
-        localStorage.setItem('themeAt', String(Date.now()));
+        localStorage.setItem('themePref', next);
       } catch (e) {}
     });
   }

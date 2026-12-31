@@ -195,9 +195,8 @@
 </nav>
 
 <div class="theme-ctl" role="group" aria-label="明暗主题">
-  <button type="button" data-mode="auto" aria-pressed="true" title="跟随时间自动切换">自动</button>
-  <button type="button" data-mode="light" aria-pressed="false" title="始终亮色">亮</button>
-  <button type="button" data-mode="dark" aria-pressed="false" title="始终暗色">暗</button>
+  <button type="button" data-mode="light" aria-pressed="true" title="亮色模式">亮</button>
+  <button type="button" data-mode="dark" aria-pressed="false" title="暗色模式">暗</button>
 </div>
 
 <div class="wrap">
@@ -265,63 +264,35 @@
      Skip all enhancement code so missing APIs cannot abort the page. */
   if (document.documentElement.getAttribute('data-compat') === 'legacy') return;
 
-  var KEY='game-theme-mode';
+  var KEY='game-theme-pref';
   var root=document.documentElement;
   var meta=document.getElementById('metaTheme');
   var btns=document.querySelectorAll('.theme-ctl button');
 
-  function autoThemeByHour(){
-    var h=new Date().getHours();
-    return (h>=7 && h<19) ? 'light' : 'dark';
-  }
-  function preferred(){
-    try{ if(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) return 'dark'; }catch(e){}
-    return 'light';
-  }
-  function resolve(mode){
-    if(mode==='light'||mode==='dark') return mode;
-    return autoThemeByHour();
-  }
-  function apply(mode){
-    var t=resolve(mode);
-    root.setAttribute('data-theme',t);
-    if(meta) meta.setAttribute('content', t==='dark' ? '#14121a' : '#f5a0b8');
+  function apply(theme){
+    root.setAttribute('data-theme',theme);
+    if(meta) meta.setAttribute('content', theme==='dark' ? '#14121a' : '#f5a0b8');
     for(var i=0;i<btns.length;i++){
-      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mode')===mode ? 'true':'false');
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mode')===theme ? 'true':'false');
     }
   }
-  function getMode(){
-    try{ var v=localStorage.getItem(KEY); if(v==='light'||v==='dark'||v==='auto') return v; }catch(e){}
-    return 'auto';
+  function getTheme(){
+    try{ var v=localStorage.getItem(KEY); if(v==='light'||v==='dark') return v; }catch(e){}
+    return 'light';
   }
-  function setMode(m){
-    try{ localStorage.setItem(KEY,m); }catch(e){}
-    apply(m);
+  function setTheme(t){
+    try{ localStorage.setItem(KEY,t); }catch(e){}
+    apply(t);
   }
 
-  var mode=getMode();
-  apply(mode);
+  /* 默认白天模式：仅手动选择亮/暗，不再按时间或系统自动切换 */
+  apply(getTheme());
 
   for(var i=0;i<btns.length;i++){
     btns[i].addEventListener('click',function(){
-      setMode(this.getAttribute('data-mode'));
+      setTheme(this.getAttribute('data-mode'));
     });
   }
-
-  // 每 60s 复查；自动模式下跨时段会切换
-  setInterval(function(){
-    if(getMode()==='auto') apply('auto');
-  }, 60000);
-
-  // 系统主题变化时，自动模式下重新评估（分钟级已覆盖，这里做即时响应）
-  try{
-    if(window.matchMedia){
-      var mq=matchMedia('(prefers-color-scheme: dark)');
-      var onCh=function(){ if(getMode()==='auto') apply('auto'); };
-      if(mq.addEventListener) mq.addEventListener('change',onCh);
-      else if(mq.addListener) mq.addListener(onCh);
-    }
-  }catch(e){}
 })();
 </script>
 <script src="../../assets/online-compat.js"></script>

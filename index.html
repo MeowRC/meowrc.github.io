@@ -61,42 +61,23 @@
 })();
 
 (function () {
-  var TTL = 6 * 60 * 60 * 1000;
   var root = document.documentElement;
   var meta = document.querySelector('meta[name="theme-color"]');
   var colors = { light: '#fdfafb', dark: '#121017' };
 
   root.classList.add('js');
 
-  function auto() {
-    var h = new Date().getHours();
-    return (h >= 6 && h < 18) ? 'light' : 'dark';
-  }
+  /* 默认白天模式：仅读取用户手动选择，不再按时间/系统自动切换 */
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('themePref');
+    if (saved === 'dark' || saved === 'light') theme = saved;
+  } catch (e) {}
 
-  function manual() {
-    try {
-      var v = localStorage.getItem('theme');
-      var at = +localStorage.getItem('themeAt') || 0;
-      if ((v === 'dark' || v === 'light') && Date.now() - at < TTL) return v;
-    } catch (e) {}
-    return null;
-  }
-
-  function apply(theme) {
-    if (root.dataset.theme === theme) return;
+  if (root.dataset.theme !== theme) {
     root.dataset.theme = theme;
     if (meta) meta.content = colors[theme];
   }
-
-  apply(manual() || auto());
-
-  function tick() {
-    if (!manual()) apply(auto());
-  }
-  setInterval(tick, 60000);
-  document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) tick();
-  });
 })(); </script> <link rel="stylesheet" href="assets/index.css"> <noscript> <style>#loader{display:none!important}#blog[hidden]{display:block!important}</style> </noscript> <link rel="stylesheet" href="assets/aesthetic.css"> <link rel="stylesheet" href="assets/polish.css">
 <link rel="stylesheet" href="assets/glow-fx.css">
 <link rel="stylesheet" href="assets/compat-android7.css">
@@ -126,8 +107,7 @@
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.content = next === 'dark' ? '#121017' : '#fdfafb';
       try {
-        localStorage.setItem('theme', next);
-        localStorage.setItem('themeAt', String(Date.now()));
+        localStorage.setItem('themePref', next);
       } catch (e) {}
     });
   }

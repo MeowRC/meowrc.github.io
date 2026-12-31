@@ -61,33 +61,9 @@
 })();
 
 (function () {
-  var TTL = 6 * 60 * 60 * 1000;
   var root = document.documentElement;
   var colors = { light: '#fdfbfc', dark: '#14121a' };
 
-  function auto() {
-    try {
-      var h = new Date().getHours();
-      return (h >= 6 && h < 18) ? 'light' : 'dark';
-    } catch (e) {
-      try {
-        return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      } catch (err) {
-        return 'light';
-      }
-    }
-  }
-
-  function stored() {
-    try {
-      var v = localStorage.getItem('theme');
-      var at = parseInt(localStorage.getItem('themeAt') || '0', 10);
-      if ((v === 'dark' || v === 'light') && Date.now() - at < TTL) return v;
-    } catch (e) {}
-    return null;
-  }
-
-  // Safari 10 对 dataset 支持不稳，统一走 setAttribute
   function set(theme) {
     if (root.getAttribute('data-theme') === theme) return;
     root.setAttribute('data-theme', theme);
@@ -95,11 +71,14 @@
     if (meta) meta.content = colors[theme];
   }
 
-  set(stored() || auto());
+  /* 默认白天模式：仅读取用户手动选择，不再按时间/系统自动切换 */
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('themePref');
+    if (saved === 'dark' || saved === 'light') theme = saved;
+  } catch (e) {}
 
-  setInterval(function () {
-    if (!stored()) set(auto());
-  }, 60000);
+  set(theme);
 })(); </script> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"> <meta name="apple-mobile-web-app-capable" content="yes"> <meta name="apple-mobile-web-app-status-bar-style" content="default"> <meta name="apple-mobile-web-app-title" content="MeowRc"> <meta name="format-detection" content="telephone=no"> <meta name="description" content="MeowRc Blog — 记录技术思考与生活点滴。"> <meta name="theme-color" content="#f5a0b8"> <title>MeowRc Blog</title> <link rel="stylesheet" href="assets/index-apple.css"> <link rel="stylesheet" href="assets/aesthetic.css"> <link rel="stylesheet" href="assets/polish.css">
 <link rel="stylesheet" href="assets/glow-fx.css">
 <link rel="stylesheet" href="assets/compat-android7.css">
@@ -149,8 +128,7 @@
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.content = next === 'dark' ? '#14121a' : '#fdfbfc';
       try {
-        localStorage.setItem('theme', next);
-        localStorage.setItem('themeAt', String(Date.now()));
+        localStorage.setItem('themePref', next);
       } catch (e) {}
     });
   }

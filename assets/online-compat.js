@@ -119,8 +119,7 @@
       }
       try {
         if (w.localStorage) {
-          w.localStorage.setItem('theme', next);
-          w.localStorage.setItem('themeAt', String(new Date().getTime()));
+          w.localStorage.setItem('themePref', next);
         }
       } catch (e) {}
     });

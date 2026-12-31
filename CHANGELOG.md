@@ -48,6 +48,15 @@
 - 验证：六套回归 **1281 项，0 失败**；Edge headless 渲染 DOM 核验 `index.html`、`online/index.html`、`online/download/index.html` 页脚均包含版本徽标与 Release 链接；亮/暗色截图核验布局居中、徽标与图标对齐正常。
 - 未改动 `online/game/`（原有页面无 footer 结构）、`Christmas/` 与跳转页。
 
+### 追加：移除明暗自动切换，全站默认白天模式（2026-12-31）
+
+- 移除全部 11 个页面的按时间（`getHours`）与按系统（`prefers-color-scheme`）自动切换逻辑、`setInterval` 轮询及 `visibilitychange` 复查；页面加载时不再自动变为暗色。
+- 默认主题固定为 `light`；各页 `<html data-theme="light">` 保持为初始状态。
+- 手动主题按钮保留：用户主动点击切换亮/暗仍可用并持久化，读写键迁移至 `themePref`（旧键 `theme` / `themeAt` 不再读取，避免历史残留导致首次打开即暗色）；移除 6 小时 TTL 过期后的自动回退。
+- `online/game/index.html`：删除「自动」模式按钮及自动判定逻辑，主题控件只保留「亮 / 暗」，默认亮色；游戏页手动偏好存储键迁移至 `game-theme-pref`。
+- `assets/online-compat.js`（旧引擎回退层）：手动切换写入同步改为 `themePref`。
+- 验证：六套回归 **1280 项，0 失败**（usability 790、iOS 165、mobile 100、glow 102、online 46、legacy 77）；11 个页面行内脚本 `node --check` 全部通过；Edge headless 在当前夜间时段（20:00 后）实测 11 页均渲染 `data-theme="light"`；旧键 `theme=dark` 被忽略仍为亮色，`themePref=dark` 手动偏好可保持暗色，游戏页默认仅「亮/暗」两按钮且 `aria-pressed` 正确。
+
 ---
 
 ## [10.2] — 全站页面统一美化（Skill: UI Optimizer Team）

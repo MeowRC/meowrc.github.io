@@ -21,40 +21,24 @@
 
 <script>
 (function () {
-  var TTL = 6 * 60 * 60 * 1000;
   var root = document.documentElement;
   var colors = { light: '#fdfbfc', dark: '#14121a' };
 
-  function auto() {
-    try {
-      var h = new Date().getHours();
-      return (h >= 6 && h < 18) ? 'light' : 'dark';
-    } catch (e) {
-      return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-  }
-
-  function stored() {
-    try {
-      var v = localStorage.getItem('theme');
-      var at = parseInt(localStorage.getItem('themeAt') || '0', 10);
-      if ((v === 'dark' || v === 'light') && Date.now() - at < TTL) return v;
-    } catch (e) {}
-    return null;
-  }
-
-  function apply(theme) {
+  function set(theme) {
     if (root.getAttribute('data-theme') === theme) return;
     root.setAttribute('data-theme', theme);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = colors[theme];
   }
 
-  apply(stored() || auto());
+  /* 默认白天模式：仅读取用户手动选择，不再按时间/系统自动切换 */
+  var theme = 'light';
+  try {
+    var saved = localStorage.getItem('themePref');
+    if (saved === 'dark' || saved === 'light') theme = saved;
+  } catch (e) {}
 
-  setInterval(function () {
-    if (!stored()) apply(auto());
-  }, 60000);
+  set(theme);
 })();
 </script>
 
@@ -174,8 +158,7 @@
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.content = next === 'dark' ? '#14121a' : '#fdfbfc';
       try {
-        localStorage.setItem('theme', next);
-        localStorage.setItem('themeAt', String(Date.now()));
+        localStorage.setItem('themePref', next);
       } catch (e) {}
     });
   }
