@@ -40,6 +40,14 @@
 - 加载页最短停留改为 1800ms 属于有意调整（完整保留 Logo 入场动画）；如需更长品牌停留，仅需调整各变体的 `HOLD` / 延时字面量。
 - 本轮未新增 git tag 与 GitHub Release。
 
+### 追加：页脚版本号与 Release 入口（2026-12-31）
+
+- 在 10 个页面的 `.footer` 中新增 `.footer-meta`：显示当前发布版本徽标 `v10.2`，旁附圆形标签图标链接，指向 `https://github.com/MeowRC/meowrc.github.io/releases/tag/v10.2`（新窗口打开并带 `rel="noopener noreferrer"`，含 `aria-label` 与 `title` 可访问名称）。
+- 覆盖页面：`index.html`、`index-apple.html`、`index-ie.html`、`index-legacy.html`、`online/index.html`、`online/index-apple.html`、`online/index-ie.html`、`online/index-legacy.html`、`online/download/index.html`、`online/music/index.html`。
+- 样式写入 `index.css`、`index-apple.css`、`index-legacy.css`、`online-base.css`（跟随主题变量，亮/暗色自动适配）与 `index-ie.css`（IE 不支持 CSS 变量，采用硬编码配色及 `[data-theme=dark]` 覆盖）；仅使用 `inline-block` + `margin`，未引入 flex `gap`/`inset`，无需扩展旧引擎回退。
+- 验证：六套回归 **1281 项，0 失败**；Edge headless 渲染 DOM 核验 `index.html`、`online/index.html`、`online/download/index.html` 页脚均包含版本徽标与 Release 链接；亮/暗色截图核验布局居中、徽标与图标对齐正常。
+- 未改动 `online/game/`（原有页面无 footer 结构）、`Christmas/` 与跳转页。
+
 ---
 
 ## [10.2] — 全站页面统一美化（Skill: UI Optimizer Team）
