@@ -57,6 +57,19 @@
 - `assets/online-compat.js`（旧引擎回退层）：手动切换写入同步改为 `themePref`。
 - 验证：六套回归 **1280 项，0 失败**（usability 790、iOS 165、mobile 100、glow 102、online 46、legacy 77）；11 个页面行内脚本 `node --check` 全部通过；Edge headless 在当前夜间时段（20:00 后）实测 11 页均渲染 `data-theme="light"`；旧键 `theme=dark` 被忽略仍为亮色，`themePref=dark` 手动偏好可保持暗色，游戏页默认仅「亮/暗」两按钮且 `aria-pressed` 正确。
 
+### 追加：清理首页与站内链接的多余 index 后缀（2027-01-01）
+
+**根因**：① 首页/在线枢纽的 UA 分流脚本在目录 URL（`/`、`/online/`）下判断“当前是否为目标变体”失败，执行 `location.replace('index.html')`，把地址栏改写成 `/index.html`、`/online/index.html`；② GitHub Pages 对 `/index`、`/online/index` 也直接返回对应 `index.html`（200），地址栏保留 `/index`；③ 站内导航/返回链接写死了 `index.html`（如 `../index.html#projects`、`/online/index.html`）。
+
+**调整**：
+- 8 个枢纽页（4 首页变体 + 4 `online/` 变体）分流脚本：目录 URL 默认命中 `index.html` 变体，不再重写成 `/index.html`；访问 `/index.html`、`/index` 时先 `location.replace` 到目录 URL（保留 query/hash）；Safari/IE/旧内核分流到 `index-apple.html` 等变体后，用 `history.replaceState` 将地址栏还原为 `/` 或 `/online/`（不刷新页面，刷新时重新路由）。
+- `online/download/`、`online/music/`、`online/game/` 增加同款 `/index(.html)` → 目录 URL 规范化脚本。
+- 站内链接全部改为干净写法：首页用 `/`，锚点用 `/#projects`、`/#contact`，在线枢纽用 `/online/`；移除 `index.html`、`index-apple.html`、`index-ie.html`、`index-legacy.html` 等站内 href。
+- 无需修改任何服务器配置：GitHub Pages 静态托管天然支持目录 `index.html`（`/`、`/online/` 直接返回对应 index.html 且不改写地址栏），项目内不存在需调整的反向代理/重写配置。
+- `tools/audit-usability.js`：跨页锚点解析支持目录 URL（`/#projects` → `index.html`），并新增「内部链接不得指向 index*.html」「枢纽页须含规范化与 replaceState 掩盖逻辑」回归检查（790 → 820 项）。
+
+**验证**：六套回归合计 **1310 项，0 失败**（usability 820、iOS 165、mobile 100、glow 102、online 46、legacy 77）；11 页 40 段行内脚本语法通过；路由逻辑沙箱单元测试 21 组场景全部通过（现代 `/` 不跳转、`/index.html` 与 `/index` → `/`、`/online/index` → `/online/`、Safari/IE/legacy 分流与回填 `/` `/online/`、query/hash 保留）；本地模拟 GitHub Pages `/index` 行为的服务上抓取 7 个唯一站内链接全部 200 且无 index 后缀。已知限制：不支持 `history.replaceState` 的极老浏览器（如 IE9）在变体分流后地址栏仍显示变体文件名，但页面与链接访问不受影响。
+
 ---
 
 ## [10.2] — 全站页面统一美化（Skill: UI Optimizer Team）

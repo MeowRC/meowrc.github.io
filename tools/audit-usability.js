@@ -76,13 +76,21 @@ PAGES.forEach(function (rel) {
     ok(new RegExp('id=["\']' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '["\']').test(s),
        rel, 'missing anchor target ' + h);
   });
-  /* Cross-page anchors (../index.html#projects etc.) */
+  /* Cross-page anchors (/#projects, ../online/#download etc.).
+     Clean directory URLs (/, /online/) are served from their index.html. */
   hrefs.filter(function (h) { return h.indexOf('#') > 0 && !/^https?:/.test(h); })
     .forEach(function (h) {
       var parts = h.split('#');
       var target = parts[0].charAt(0) === '/' ? norm(parts[0]) : norm(path.posix.join(dir, parts[0]));
-      if (!exists(target)) return; // link check above reports it
-      var t = read(target);
+      var targetFile = target;
+      try {
+        if (fs.existsSync(path.join(ROOT, target)) &&
+            fs.statSync(path.join(ROOT, target)).isDirectory()) {
+          targetFile = path.posix.join(target, 'index.html');
+        }
+      } catch (e) {}
+      if (!exists(targetFile)) return; // link check above reports it
+      var t = read(targetFile);
       ok(new RegExp('id=["\']' + parts[1] + '["\']').test(t),
          rel, 'cross-page anchor missing -> ' + h);
     });
@@ -204,6 +212,33 @@ ok(glow.split('{').length === glow.split('}').length, 'assets/glow-fx.css', 'unb
   if (!fs.existsSync(p)) { ok(false, 'assets/' + f, 'stylesheet missing'); return; }
   var s = fs.readFileSync(p, 'utf8');
   ok(s.split('{').length === s.split('}').length, 'assets/' + f, 'unbalanced braces');
+});
+/* Clean URLs: internal links must not point at index.html / variant files. */
+PAGES.forEach(function (rel) {
+  var s = read(rel);
+  var re = /href="([^"]*)"/g, m, bad = [];
+  while ((m = re.exec(s))) {
+    var h = m[1];
+    if (!h || /^(https?:|mailto:|tel:|javascript:|data:|#)/i.test(h)) continue;
+    if (/(^|\/)index(?:-[a-z]+)?\.html?(?:[?#]|$)/i.test(h)) bad.push(h);
+  }
+  ok(bad.length === 0, rel, 'non-clean index path in internal link -> ' + bad.slice(0, 3).join(', '));
+});
+/* Router + subpages must canonicalise /index.html and /index, and hide variant
+   filenames after a UA redirect so the address bar stays clean. */
+['index.html', 'index-apple.html', 'index-ie.html', 'index-legacy.html',
+ 'online/index.html', 'online/index-apple.html', 'online/index-ie.html',
+ 'online/index-legacy.html'].forEach(function (rel) {
+  var s = read(rel);
+  ok(/replace\(\/\\\/index\(\?:\\\.html\?\)\?\$\//i.test(s), rel,
+     'missing /index(.html) -> directory canonicalisation');
+  ok(s.indexOf('history.replaceState') !== -1, rel,
+     'missing variant-filename masking via history.replaceState');
+});
+['online/download/index.html', 'online/music/index.html', 'online/game/index.html'].forEach(function (rel) {
+  var s = read(rel);
+  ok(/replace\(\/\\\/index\(\?:\\\.html\?\)\?\$\//i.test(s), rel,
+     'missing /index(.html) -> directory canonicalisation');
 });
 console.log('  - cross-cutting checks done');
 
