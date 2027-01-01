@@ -325,6 +325,57 @@ HOME_VARIANTS.forEach(function (rel) {
        rule.slice(0, 70));
   });
 });
+/* Card hover: keep default card appearance, no purple highlight/border/bg/shadow. */
+['index.css', 'index-apple.css', 'index-ie.css', 'index-legacy.css'].forEach(function (f) {
+  var s = read('assets/' + f);
+  var cardHover = s.match(/\.card:hover\{[^}]*\}/g) || [];
+  ok(cardHover.length > 0, 'assets/' + f + ': missing .card:hover rule');
+  cardHover.forEach(function (rule) {
+    var body = rule.slice(rule.indexOf('{') + 1);
+    ok(!/(box-shadow|border-color|background|(^|;)\s*color\s*:)/.test(body),
+       'assets/' + f + ': .card:hover adds colour/shadow -> ' + rule.slice(0, 80));
+  });
+  ok(s.indexOf('.post:hover::before') === -1,
+     'assets/' + f + ': .post hover accent bar still present');
+  ok(s.indexOf('.post:hover .post-title') === -1,
+     'assets/' + f + ': .post hover title colour still present');
+  ok(s.indexOf('.project:hover::after') === -1,
+     'assets/' + f + ': .project hover accent bar still present');
+});
+var onlineCss = read('assets/online-base.css');
+['.dl-card:hover', '.hub-card:hover'].forEach(function (sel) {
+  var rules = onlineCss.match(new RegExp(sel.replace(/\./g, '\\.') + '\\{[^}]*\\}', 'g')) || [];
+  ok(rules.length > 0, 'assets/online-base.css: missing ' + sel + ' rule');
+  rules.forEach(function (rule) {
+    var body = rule.slice(rule.indexOf('{') + 1)
+      .replace(/(box-shadow|border-color|background)\s*:\s*none/g, '');
+    ok(!/(box-shadow|border-color|background|(^|;)\s*color\s*:)/.test(body),
+       'assets/online-base.css: ' + sel + ' adds colour/shadow -> ' + rule.slice(0, 80));
+  });
+});
+ok(onlineCss.indexOf('.dl-card:hover::before') === -1 &&
+   onlineCss.indexOf('.hub-card:hover::after') === -1,
+   'assets/online-base.css: hub/dl card hover accent bar still present');
+var polishCss = read('assets/polish.css');
+ok(polishCss.indexOf('article.card:hover') === -1 &&
+   !/\.card:hover\s*\{/.test(polishCss),
+   'assets/polish.css: card hover shadow rule still present');
+var aesCss = read('assets/aesthetic.css');
+ok(aesCss.indexOf('[data-fx]:hover') === -1,
+   'assets/aesthetic.css: data-fx hover colour/shadow still present');
+ok(/\[data-fx-tilt\]\.fx-tilting\{will-change:transform\}/.test(aesCss),
+   'assets/aesthetic.css: fx-tilting hover shadow must be removed');
+var glowCss = read('assets/glow-fx.css');
+ok(!/html\[data-glow="on"\][^{}]*\.(?:card|dl-card|hub-card|project|post|contact)[^{}]*\{[^}]*background-image/.test(glowCss),
+   'assets/glow-fx.css: card pointer halo still present');
+ok(!/\.(?:card|dl-card|hub-card|project|post):hover/.test(glowCss),
+   'assets/glow-fx.css: card hover bloom selector still present');
+var gameHtml = read('online/game/index.html');
+(gameHtml.match(/\.card:hover\{[^}]*\}/g) || []).forEach(function (rule) {
+  ok(!/(box-shadow|border-color|background|(^|;)\s*color\s*:)/.test(rule.slice(rule.indexOf('{') + 1)),
+     'online/game/index.html: card hover adds colour/shadow -> ' + rule.slice(0, 80));
+});
+console.log('  - card hover colour/highlight/border/shadow removed across layers');
 var aestheticSrc = read('assets/aesthetic.js');
 ok(aestheticSrc.indexOf('$$(".social-link, .dl-btn").forEach') === -1,
    'assets/aesthetic.js: magnet spring still bound to .social-link');

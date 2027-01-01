@@ -61,47 +61,20 @@
   r.setAttribute('data-glow', 'on');
 
   var fine = mq('(pointer: fine)');
-  var CARD_SELECTOR = '.card,.dl-card,.hub-card,.project,.post,.contact';
   var pending = false;
-  var px = 50, py = 22, card = null, cx = 0, cy = 0, lastTarget = null;
+  var px = 50, py = 22;
 
-  function matches(el, selector) {
-    if (!el || el.nodeType !== 1) return false;
-    if (el.matches) return el.matches(selector);
-    if (el.msMatchesSelector) return el.msMatchesSelector(selector);
-    if (el.webkitMatchesSelector) return el.webkitMatchesSelector(selector);
-    return false;
-  }
-
-  function findCard(node) {
-    while (node && node !== d.body && node.nodeType === 1) {
-      if (matches(node, CARD_SELECTOR)) return node;
-      node = node.parentNode;
-    }
-    return null;
-  }
-
+  /* Only the page-level pointer glow remains; cards keep their default look. */
   function flush() {
     pending = false;
-    if (lastTarget) card = findCard(lastTarget);
     r.style.setProperty('--px', px + '%');
     r.style.setProperty('--py', py + '%');
-    if (card && card.style && card.style.setProperty) {
-      var box = card.getBoundingClientRect ? card.getBoundingClientRect() : null;
-      if (box && box.width && box.height) {
-        card.style.setProperty('--gx', ((cx - box.left) / box.width * 100).toFixed(1) + '%');
-        card.style.setProperty('--gy', ((cy - box.top) / box.height * 100).toFixed(1) + '%');
-      }
-    }
   }
 
   if (fine && d.addEventListener) {
     d.addEventListener('mousemove', function (e) {
       px = (e.clientX / (w.innerWidth || 1) * 100).toFixed(2);
       py = (e.clientY / (w.innerHeight || 1) * 100).toFixed(2);
-      cx = e.clientX;
-      cy = e.clientY;
-      lastTarget = e.target;
       if (!pending) {
         pending = true;
         w.requestAnimationFrame(flush);

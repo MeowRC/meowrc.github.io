@@ -70,6 +70,15 @@
 
 **验证**：六套回归合计 **1310 项，0 失败**（usability 820、iOS 165、mobile 100、glow 102、online 46、legacy 77）；11 页 40 段行内脚本语法通过；路由逻辑沙箱单元测试 21 组场景全部通过（现代 `/` 不跳转、`/index.html` 与 `/index` → `/`、`/online/index` → `/online/`、Safari/IE/legacy 分流与回填 `/` `/online/`、query/hash 保留）；本地模拟 GitHub Pages `/index` 行为的服务上抓取 7 个唯一站内链接全部 200 且无 index 后缀。已知限制：不支持 `history.replaceState` 的极老浏览器（如 IE9）在变体分流后地址栏仍显示变体文件名，但页面与链接访问不受影响。
 
+### 追加：移除卡片悬停的紫色高亮 / 边框 / 背景 / 阴影（2027-01-01）
+
+- **路由与光效层**：`assets/glow-fx.css` 删除卡片跟随指针的径向高亮背景（亮/暗两套）与悬停辉光阴影；`glow-fx.js` 移除卡片命中追踪与 `--gx/--gy` 写入，仅保留页面级指针光晕（减少每帧布局读取）。`assets/aesthetic.css` 移除 `[data-fx]:hover>.fx-spot` 紫色径向高亮、`[data-fx]:hover` 流光边框/底色/阴影、悬停图标光晕以及 3D 倾斜时的紫色投影（保留倾斜位移反馈）。
+- **基础样式层**：`index.css` / `index-apple.css` / `index-ie.css` / `index-legacy.css` 的 `.card:hover` 仅保留位移（`translateY` / `top`），去除 `border-color` 与 `box-shadow`；移除 `.post:hover::before`、`.project:hover::after`、`.post:hover .post-title` 的悬停紫色强调条与标题变色；`.project:hover .icon-badge/project-icon`、`.contact-row:hover .icon-badge/contact-icon` 仅保留缩放/旋转，去除粉色投影。`online-base.css` 的 `.dl-card:hover`、`.hub-card:hover` 同样仅保留位移，移除 `.dl-card:hover::before`、`.hub-card:hover::after` 强调条、边框与阴影；`hub-go` 箭头位移保留。
+- **其他层**：`polish.css` 删除 `article.card:hover,.card:hover` 的大阴影规则；`online/game/index.html` 内联 `.card:hover` 去除阴影与边框。
+- **回归**：`tools/audit-usability.js` 新增卡片悬停断言（跨 8 个样式文件与游戏页：`.card/.dl-card/.hub-card` 悬停规则不得出现 `box-shadow/border-color/background/color`，且强调条、标题变色、`fx-spot`、glow 卡片光晕不得回归），检查项 820 → 853。
+
+**验证**：六套回归合计 **1343 项，0 失败**（usability 853、iOS 165、mobile 100、glow 102、online 46、legacy 77）；全部 CSS 花括号平衡、`glow-fx.js` 语法检查通过；静态扫描确认卡片悬停仅剩位移/缩放/旋转与链接下划线等非紫色反馈，默认外观与点击/焦点/光标反馈不变。
+
 ---
 
 ## [10.2] — 全站页面统一美化（Skill: UI Optimizer Team）

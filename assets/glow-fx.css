@@ -80,39 +80,9 @@ html[data-glow="on"] .navbar::before {
   animation: glowBeam 6.5s linear infinite;
 }
 
-/* ------------------------------------------------------- card pointer halo */
-/* background-image (not a pseudo-element) so existing ::before/::after
-   decorations in index*.css and online-base.css stay untouched. */
-html[data-glow="on"] .card,
-html[data-glow="on"] .dl-card,
-html[data-glow="on"] .hub-card,
-html[data-glow="on"] .project,
-html[data-glow="on"] .post,
-html[data-glow="on"] .contact {
-  background-image: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%),
-    rgba(var(--glow-pink), .15), transparent 62%);
-}
-
-html[data-glow="on"][data-theme="dark"] .card,
-html[data-glow="on"][data-theme="dark"] .dl-card,
-html[data-glow="on"][data-theme="dark"] .hub-card,
-html[data-glow="on"][data-theme="dark"] .project,
-html[data-glow="on"][data-theme="dark"] .post,
-html[data-glow="on"][data-theme="dark"] .contact {
-  background-image: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%),
-    rgba(232, 121, 159, .17), transparent 62%);
-}
-
-/* ------------------------------------------------------------ hover bloom */
-html[data-glow="on"] .hub-card:hover,
-html[data-glow="on"] .card:hover,
-html[data-glow="on"] .dl-card:hover,
-html[data-glow="on"] .project:hover,
-html[data-glow="on"] .post:hover {
-  box-shadow: 0 0 0 1px rgba(var(--glow-pink), .28),
-              0 12px 34px rgba(var(--glow-pink), .22);
-}
-
+/* ------------------------------------------------- card hover (no glow) */
+/* Card hover intentionally has no pointer halo, background tint, border or
+   bloom shadow: cards must keep their default look while hovered. */
 html[data-glow="on"] .dl-btn:hover,
 html[data-glow="on"] .btn-primary:hover,
 html[data-glow="on"] .online-back:hover,

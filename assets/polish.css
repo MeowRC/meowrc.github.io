@@ -23,12 +23,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 a,button{ transition:color var(--pl-dur) var(--pl-ease),background-color var(--pl-dur) var(--pl-ease),border-color var(--pl-dur) var(--pl-ease),box-shadow var(--pl-dur) var(--pl-ease),transform var(--pl-dur) var(--pl-ease); }
 a:active,button:active{ transform:translateY(1px); }
 
-/* 卡片统一悬浮质感（仅作用于常见语义） */
+/* 卡片过渡（悬停只保留位移反馈，不改变边框、背景与阴影） */
 article.card,.card,.panel,.box{
   transition:transform var(--pl-dur) var(--pl-ease),box-shadow var(--pl-dur) var(--pl-ease),border-color var(--pl-dur) var(--pl-ease);
-}
-article.card:hover,.card:hover{
-  box-shadow:var(--shadow-lg,0 18px 48px rgba(180,120,140,.16));
 }
 
 /* 图片与媒体自适应 */
