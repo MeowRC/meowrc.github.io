@@ -25,7 +25,7 @@ html[data-glow="on"] {
 /* ------------------------------------------------------------------ aurora */
 /* z-index:0 puts the layer above the body background; content containers are
    lifted to z-index:1 below. No element is re-positioned if it is already
-   fixed / sticky (navbar, to-top, theme-ctl already carry high z-index). */
+   fixed / sticky (navbar, to-top already carry high z-index). */
 html[data-glow="on"] body::before {
   content: '';
   position: fixed;
@@ -44,12 +44,7 @@ html[data-glow="on"] body::before {
   will-change: transform;
 }
 
-html[data-glow="on"][data-theme="dark"] body::before {
-  background:
-    radial-gradient(620px circle at var(--px, 50%) var(--py, 22%), rgba(255, 110, 180, .19), transparent 68%),
-    radial-gradient(780px circle at 14% 84%, rgba(160, 90, 220, .11), transparent 70%),
-    radial-gradient(700px circle at 86% 12%, rgba(90, 140, 255, .08), transparent 70%);
-}
+
 
 /* Lift real content above the aurora. Selectors cover every site page. */
 html[data-glow="on"] #blog,

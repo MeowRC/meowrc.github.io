@@ -86,6 +86,15 @@
 - 保留：卡片默认外观、进入视口的子元素淡入上移（`fxChildIn`）、后续滚动视差、3D 倾斜、点击涟漪、焦点与链接反馈均不变。
 - 回归：`tools/audit-usability.js` 新增断言（扫光关键帧、扫光动画规则、渐变层、JS 扫光节点均不得存在），检查项 853 → 857；六套回归合计 **1347 项，0 失败**。
 
+### 追加：完全移除明暗主题切换，仅保留统一白色主题（2027-01-01）
+
+- **页面与按钮**：11 个站点页面移除 `<html data-theme="light">`、导航栏主题切换按钮（`#themeToggle` / `.theme-toggle` 及日/月图标）与在线游戏页的「亮/暗」控件（`.theme-ctl`、`#metaTheme`），同步移除各页内联主题状态脚本与手动切换事件处理、`online/game` 底部主题脚本（保留其旧引擎守卫）。
+- **旧引擎回退层**：`assets/online-compat.js` 删除 `initTheme` 主题切换逻辑与调用，仅保留内容可见性、展开卡片、移动菜单、回到顶部等回退功能。
+- **增强脚本**：`assets/aesthetic.js` 删除 `initThemeFlash` 主题切换闪光/旋转特效；`glow-fx.js` 等其余脚本无主题状态依赖。
+- **样式层**：全部 CSS 通过选择器过滤移除 `[data-theme=dark]` 暗色规则、`[data-theme=dark]` 变量覆写、`.theme-toggle` / `.theme-ctl` / `.icon-sun` / `.icon-moon` 规则（涉及 `index.css`、`index-apple.css`、`index-ie.css`、`index-legacy.css`、`online-base.css`、`aesthetic.css`、`glow-fx.css`、`polish.css`、`mobile-perf.css`、`ios-adapt.css`、`compat-android7.css` 及 `online/game` 内联样式）；删除暗色专用变量 `--pl-ring-dark`，保留亮色基础变量、背景、边框、阴影与交互状态。
+- **回归**：`tools/audit-usability.js` 新增主题残留断言（页面 / 样式 / 脚本不得再含 `data-theme`、`theme-toggle`、`theme-ctl`、`themeToggle`、`themePref`、`data-mode`、`prefers-color-scheme` 等），移除已废弃的 `#themeToggle`、`data-mode` 检查；`check-online-compat.js`、`check-mobile-perf.js` 同步清理主题测试元素与日志。检查项 857 → 859。
+- **验证**：六套回归合计 **1349 项，0 失败**（usability 859、iOS 165、mobile 100、glow 102、online 46、legacy 77）；11 页 35 段行内脚本及共享脚本语法检查通过；运行时文件扫描主题相关残留为 0；亮色 navbar/card/footer/selection/焦点环等基础样式规则保留。
+
 ---
 
 ## [10.2] — 全站页面统一美化（Skill: UI Optimizer Team）

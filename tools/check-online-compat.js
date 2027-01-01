@@ -136,12 +136,11 @@ function buildSandbox(legacy) {
     makeElement('a', { 'data-reveal': '' }, 'hub-card', legacy),
     makeElement('a', { 'data-reveal': '' }, 'hub-card', legacy)
   ];
-  var toggle = makeElement('button', {}, 'icon-btn', legacy);
   var menuBtn = makeElement('button', {}, 'icon-btn', legacy);
   var navList = makeElement('ul', {}, 'nav-links', legacy);
   var toTop = makeElement('button', {}, 'to-top', legacy);
   var sectionHead = makeElement('header', {}, 'section-head', legacy);
-  var all = cards.concat([toggle, menuBtn, navList, toTop, sectionHead]);
+  var all = cards.concat([menuBtn, navList, toTop, sectionHead]);
 
   var body = {
     getElementsByTagName: function (t) {
@@ -156,7 +155,6 @@ function buildSandbox(legacy) {
     readyState: 'complete',
     getElementsByTagName: body.getElementsByTagName,
     getElementById: function (id) {
-      if (id === 'themeToggle') return toggle;
       if (id === 'mobileMenuBtn') return menuBtn;
       if (id === 'navLinks') return navList;
       if (id === 'toTop') return toTop;

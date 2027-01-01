@@ -37,9 +37,9 @@
       blur lets page content bleed through, which hurts text contrast. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .navbar { background: #fff !important; }
-  [data-theme="dark"] .navbar { background: #1c1923 !important; }
-  .theme-ctl { background: #fff !important; }
-  [data-theme="dark"] .theme-ctl { background: #241f2c !important; }
+  
+  
+  
 }
 
 /* 3. CSS Grid — Chrome 57-/EdgeHTML 15-. Grid containers collapse to inline

@@ -134,11 +134,10 @@ PAGES.forEach(function (rel) {
     ok(ids[id] === 1, rel, 'duplicate id="' + id + '"');
   });
   if (rel === 'online/game/index.html') {
-    /* Independent game page: its own theme controls + compact navigation. */
-    ok(/data-mode=/.test(s), rel, 'missing theme controls (data-mode)', 'warn');
+    /* Independent game page: compact navigation only (theme switch removed). */
     ok(/class="nav-brand"/.test(s), rel, 'missing brand link', 'warn');
   } else {
-    ['themeToggle', 'mobileMenuBtn', 'navLinks', 'toTop'].forEach(function (id) {
+    ['mobileMenuBtn', 'navLinks', 'toTop'].forEach(function (id) {
       if (!ids[id]) ok(false, rel, 'missing interaction element #' + id, 'warn');
     });
   }
@@ -240,6 +239,25 @@ PAGES.forEach(function (rel) {
   ok(/replace\(\/\\\/index\(\?:\\\.html\?\)\?\$\//i.test(s), rel,
      'missing /index(.html) -> directory canonicalisation');
 });
+/* Theme switching is fully removed: light/white theme only. */
+PAGES.forEach(function (rel) {
+  var s = read(rel);
+  ok(!/themeToggle|theme-ctl|theme-toggle|data-theme|data-mode=|themePref|prefers-color-scheme/.test(s),
+     rel, 'theme switch / dark-theme leftovers found');
+});
+['index.css', 'index-apple.css', 'index-ie.css', 'index-legacy.css',
+ 'online-base.css', 'aesthetic.css', 'glow-fx.css', 'polish.css',
+ 'mobile-perf.css', 'ios-adapt.css', 'compat-android7.css'].forEach(function (f) {
+  var s = read('assets/' + f);
+  ok(!/\[data-theme|\.theme-toggle|\.theme-ctl|\.icon-sun|\.icon-moon|prefers-color-scheme/.test(s),
+     'assets/' + f + ': dark-theme or theme-switch rule still present');
+});
+['online-compat.js', 'glow-fx.js', 'aesthetic.js', 'mobile-perf.js', 'ios-adapt.js', 'compat-detect.js'].forEach(function (f) {
+  var s = read('assets/' + f);
+  ok(!/themeToggle|theme-ctl|data-theme|themePref|game-theme|prefers-color-scheme/.test(s),
+     'assets/' + f + ': theme state/switch logic still present');
+});
+console.log('  - theme switching fully removed (light theme only)');
 console.log('  - cross-cutting checks done');
 
 /* --------------------------------------------- Android 7 compatibility */

@@ -184,7 +184,7 @@ console.log('  - blur-filter declarations in aesthetic.css: ' + blurLayers +
 console.log('  - infinite animation declarations: ' + infinite +
             ' (mobile profile sets animation:none on text/decor)');
 console.log('  - backdrop-filter declarations in page CSS: ' + backdrop +
-            ' (mobile profile forces none on .navbar/.theme-ctl)');
+            ' (mobile profile forces none on .navbar)');
 console.log('  - aesthetic.js skipped on Android mobile: 22 listeners, ' +
             '4 rAF springs, 1 setInterval loader poll, decor DOM creation');
 ok(blurLayers > 0 && infinite > 0 && backdrop > 0,

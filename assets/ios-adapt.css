@@ -63,10 +63,7 @@ html[data-ios="1"] .to-top {
   right: calc(22px + env(safe-area-inset-right, 0px));
   bottom: calc(22px + env(safe-area-inset-bottom, 0px));
 }
-html[data-ios="1"] .theme-ctl {
-  top: calc(16px + env(safe-area-inset-top, 0px));
-  right: calc(16px + env(safe-area-inset-right, 0px));
-}
+
 
 /* 6. Game board page (its own layout, no navbar). */
 html[data-ios="1"] .game-topnav {

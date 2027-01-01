@@ -102,29 +102,6 @@
     }
   }
 
-  /* 2) Theme toggle (no dataset, no CSS variables) */
-  function initTheme() {
-    var btn = d.getElementById('themeToggle');
-    if (!btn) return;
-    on(btn, 'click', function () {
-      var cur = r.getAttribute('data-theme');
-      var next = cur === 'dark' ? 'light' : 'dark';
-      r.setAttribute('data-theme', next);
-      var metas = d.getElementsByTagName('meta');
-      var i;
-      for (i = 0; i < metas.length; i++) {
-        if (metas[i].getAttribute('name') === 'theme-color') {
-          metas[i].content = next === 'dark' ? '#14121a' : '#fdfbfc';
-        }
-      }
-      try {
-        if (w.localStorage) {
-          w.localStorage.setItem('themePref', next);
-        }
-      } catch (e) {}
-    });
-  }
-
   /* 3) Expandable download cards (kernel / ROM / ShenEternal lists) */
   function initExpand() {
     var btns = d.getElementsByTagName('button');
@@ -176,7 +153,6 @@
   function boot() {
     stripFx();
     forceVisible();
-    initTheme();
     initExpand();
     initMenu();
     initToTop();

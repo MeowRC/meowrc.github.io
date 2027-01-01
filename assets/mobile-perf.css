@@ -73,18 +73,13 @@ html[data-perf="mobile"] .section-head {
 
 /* 4. Fixed navbars with backdrop-filter force a full-viewport blur on every
       scroll frame. Use an opaque background instead. */
-html[data-perf="mobile"] .navbar,
-html[data-perf="mobile"] .theme-ctl {
+html[data-perf="mobile"] .navbar{
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   background: #fff !important;
 }
-html[data-perf="mobile"][data-theme="dark"] .navbar {
-  background: #1c1923 !important;
-}
-html[data-perf="mobile"][data-theme="dark"] .theme-ctl {
-  background: #241f2c !important;
-}
+
+
 
 /* 5. Drop shadows, hover transforms and text-gradient filters. Touch devices
       have no hover state, so these only cost paint without adding value. */
@@ -140,11 +135,7 @@ html[data-perf="mobile"][data-perf-tier="low"] .page-title {
   -webkit-text-fill-color: #c62e6c !important;
   color: #c62e6c !important;
 }
-html[data-perf="mobile"][data-perf-tier="low"][data-theme="dark"] .hero-title,
-html[data-perf="mobile"][data-perf-tier="low"][data-theme="dark"] .page-title {
-  -webkit-text-fill-color: #ff9ac4 !important;
-  color: #ff9ac4 !important;
-}
+
 
 /* 8. Respect the system preference as a second layer of defence. */
 @media (prefers-reduced-motion: reduce) {
