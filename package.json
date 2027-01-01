@@ -1,0 +1,19 @@
+{
+  "name": "meowrc.github.io",
+  "version": "12.0.0",
+  "private": true,
+  "description": "MeowRc Blog — static site with layered assets and esbuild bundling",
+  "scripts": {
+    "build": "node tools/build-assets.js",
+    "check": "node tools/audit-usability.js && node tools/check-ios-adapt.js && node tools/check-mobile-perf.js && node tools/check-glow-fx.js && node tools/check-online-compat.js && node tools/check-legacy-browser.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MeowRC/meowrc.github.io.git"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

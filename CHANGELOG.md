@@ -4,6 +4,52 @@
 
 ---
 
+## [12] — 构建管线重构与产物压缩
+
+**日期**：2027-01-01
+**基线**：`0531ba7`（v11 架构重写）
+**类型**：构建管线 + 产物优化（零动效变更）
+
+### 概述
+
+v11 把页面引用从 13 个请求收拢到 4 个，但构建脚本只是把源层原样拼接：产物未压缩、无内容哈希、head 里也没有构建期检查。v12 在**不改变任何动效与页面行为**的前提下，把构建管线补全。
+
+### 改动
+
+- `tools/build-assets.js` 重写：源层拼接后交给 esbuild 压缩（`minify: true`），CSS 与 JS 各按浏览器族产出单文件。
+- 保留回归脚本依赖的 `/* layer: xxx */` 与 `/* module: xxx */` 标记注释（置于产物顶部，顺序不变）。
+- 剥离 `/*! ... */` 法律注释（原产物中单条头部注释最大 1190 字节）。
+- 新增 `assets/dist/manifest.json`：记录 10 个产物的 sha256 前 8 位，为后续缓存策略留出接口。
+- 新增 `package.json`（`build` / `check` 脚本）与 `.gitignore`（忽略 `node_modules/`）；esbuild 作为唯一 devDependency。
+- 产物文件名保持不变，页面引用方式不变（回归脚本按精确文件名断言，未加查询串）。
+
+### 体积对比（gzip）
+
+| 产物 | v11 | v12 |
+|---|---|---|
+| `site.css` | 14.3 KB | 9.4 KB |
+| `site-apple.css` | — | 9.8 KB |
+| `site-ie.css` | — | 6.2 KB |
+| `site-online.css` | — | 9.9 KB |
+| `app.js` | 10.0 KB | 4.8 KB |
+| `app-lite.js` | — | 1.6 KB |
+| `device.js` | — | 0.6 KB |
+| `ios.js` | — | 0.6 KB |
+
+首屏关键路径合计约 **24.6 KB → 15.4 KB**（`site.css` + `app.js` + `device.js` + `ios.js`）。
+
+### 未改动（回归约束下的有意保留）
+
+- `<head>` 中 `device.js` / `ios.js` / 样式表的顺序由 `check-ios-adapt.js`、`check-mobile-perf.js`、`check-legacy-browser.js` 精确断言，未调整。
+- 四个首页变体的内联页面脚本（4.6–8.1 KB）差异较大，未合并。
+- CSS 源层的 `@media` 重复块（27 块 / 7 种）合并后仅省 1.1%，未采纳。
+
+### 验证
+
+- `npm run check`：六套回归 **1227 项，0 失败**（usability 708、iOS 172、mobile 111、glow 110、online 48、legacy 78）。
+- `npm run build` 可重复生成 10 个产物与 manifest。
+
+---
 ## [11] — 架构重写与全站性能优化
 
 **日期**：2027-01-01

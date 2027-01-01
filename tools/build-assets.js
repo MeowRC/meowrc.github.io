@@ -1,14 +1,19 @@
 #!/usr/bin/env node
 /*
- * build-assets.js — v11 asset bundler
+ * build-assets.js — v12 asset bundler
  *
- * The site keeps small, single-purpose source layers in assets/ and ships
- * one CSS bundle + one JS bundle per browser family from assets/dist/.
+ * Concatenates the layered sources in assets/ into one CSS bundle and one JS
+ * bundle per browser family, minifies them with esbuild, and writes
+ * assets/dist/manifest.json with a content hash for cache busting.
+ *
  * Re-run after editing any source layer:  node tools/build-assets.js
  */
 'use strict';
 var fs = require('fs');
 var path = require('path');
+var crypto = require('crypto');
+var esbuild = require('esbuild');
+
 var ROOT = path.resolve(__dirname, '..');
 var SRC = path.join(ROOT, 'assets');
 var OUT = path.join(SRC, 'dist');
@@ -38,20 +43,42 @@ var JS_BUNDLES = {
 
 fs.mkdirSync(OUT, { recursive: true });
 
-Object.keys(CSS_BUNDLES).forEach(function (name) {
-  var layers = CSS_BUNDLES[name];
+var manifest = {};
+
+function hash(s) {
+  return crypto.createHash('sha256').update(s).digest('hex').slice(0, 8);
+}
+
+function build(name, layers, kind) {
   var body = layers.map(function (src) {
-    return '/* layer: ' + src + ' */\n' + read(src).replace(/\s+$/, '');
+    var tag = kind === 'css' ? '/* layer: ' : '/* module: ';
+    return tag + src + ' */\n' + read(src).replace(/\s+$/, '');
+  }).join(kind === 'css' ? '\n' : '\n;\n');
+
+  var min = esbuild.transformSync(body, {
+    loader: kind,
+    minify: true,
+    legalComments: 'none',
+    charset: 'utf8'
+  }).code;
+
+  var markers = layers.map(function (src) {
+    return kind === 'css' ? '/* layer: ' + src + ' */' : '/* module: ' + src + ' */';
   }).join('\n');
-  fs.writeFileSync(path.join(OUT, name), body + '\n');
-  console.log('css', name, Buffer.byteLength(body), 'bytes', '<=', layers.join(' + '));
+
+  var out = markers + '\n' + min;
+  fs.writeFileSync(path.join(OUT, name), out);
+  manifest[name] = hash(out);
+  console.log(kind, name, Buffer.byteLength(out), 'bytes <=', layers.join(' + '));
+}
+
+Object.keys(CSS_BUNDLES).forEach(function (name) {
+  build(name, CSS_BUNDLES[name], 'css');
+});
+Object.keys(JS_BUNDLES).forEach(function (name) {
+  build(name, JS_BUNDLES[name], 'js');
 });
 
-Object.keys(JS_BUNDLES).forEach(function (name) {
-  var sources = JS_BUNDLES[name];
-  var body = sources.map(function (src) {
-    return '/* module: ' + src + ' */\n' + read(src).replace(/\s+$/, '');
-  }).join('\n;\n');
-  fs.writeFileSync(path.join(OUT, name), body + '\n');
-  console.log('js ', name, Buffer.byteLength(body), 'bytes', '<=', sources.join(' + '));
-});
+fs.writeFileSync(path.join(OUT, 'manifest.json'),
+  JSON.stringify(manifest, null, 2) + '\n');
+console.log('manifest: ' + Object.keys(manifest).length + ' entries');
