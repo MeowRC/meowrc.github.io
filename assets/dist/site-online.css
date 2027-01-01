@@ -1,0 +1,657 @@
+/* layer: online-base.css */
+:root{--bg:#fdfbfc;--surface:#ffffff;--surface-2:#fff7fa;--text:#1f1d1e;--text-2:#6b6567;--accent:#f5a0b8;--accent-strong:#e4708f;--accent-soft:#fce8ee;--accent-glow:rgba(245, 160, 184, .34);--border:#f0e6e9;--shadow-sm:0 1px 3px rgba(180, 120, 140, .06);--shadow-md:0 6px 24px rgba(180, 120, 140, .10);--shadow-lg:0 18px 48px rgba(180, 120, 140, .16);--radius:16px;--radius-pill:999px;--nav-h:64px;--maxw:880px;--ease-out:cubic-bezier(.22, 1, .36, 1);--ease-io:cubic-bezier(.4, 0, .2, 1);--ease-spring:cubic-bezier(.34, 1.56, .64, 1);--ease-shift:cubic-bezier(.16, 1, .3, 1);--ease-fade:cubic-bezier(.25, .46, .45, .94);--sans:'Inter','PingFang SC','Microsoft YaHei','Helvetica Neue',system-ui,sans-serif;--mono:'JetBrains Mono','SF Mono','Fira Code',Consolas,monospace;color-scheme:light}*,::after,::before{margin:0;padding:0;box-sizing:border-box}html{overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;transition:background-color .4s ease,color .4s ease}a{color:inherit}button{font:inherit;cursor:pointer;background:0 0;border:none;color:inherit}[hidden]{display:none!important}::-webkit-selection{background:var(--accent);color:#fff}::selection{background:var(--accent);color:#fff}:focus{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}:focus:not(:focus-visible){outline:0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid var(--border);transform:translateY(-100%);transition:transform .75s cubic-bezier(.22, 1, .36, 1),box-shadow .3s ease,background-color .3s ease}.page-enter .navbar{transform:translateY(0)}.navbar.scrolled{background:rgba(255,255,255,.92);box-shadow:var(--shadow-sm)}.navbar-inner{max-width:var(--maxw);height:100%;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}.nav-brand{font-size:1.22rem;font-weight:800;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;margin-right:16px;transition:transform .3s var(--ease-spring)}.nav-brand em{font-style:normal;color:var(--accent-strong)}@media (hover:hover){.nav-brand:hover{transform:scale(1.04)}}.nav-links{display:flex;align-items:center;gap:4px;list-style:none}.nav-links a{display:block;padding:8px 18px;border-radius:999px;font-size:.92rem;font-weight:500;text-decoration:none;color:var(--text-2);transition:color .2s,background-color .2s}.nav-links a.active{color:var(--accent-strong);background:var(--accent-soft);font-weight:600}@media (hover:hover){.nav-links a:hover{color:var(--text);background:var(--accent-soft)}}.nav-actions{display:flex;align-items:center;gap:4px;margin-left:16px}.icon-btn{width:38px;height:38px;display:grid;place-items:center;padding:10px;border-radius:50%;color:var(--text-2);transition:background-color .2s,color .2s,transform .2s}.icon-btn:active{transform:scale(.92)}.icon-btn svg{width:18px;height:18px;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media (hover:hover){.icon-btn:hover{background:var(--accent-soft);color:var(--accent-strong)}}.mobile-menu-btn{display:none}.page-hero{position:relative;padding:136px 24px 40px;overflow:hidden;isolation:isolate}.page-hero::before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(50% 60% at 20% 20%,var(--accent-glow),transparent 70%),radial-gradient(40% 50% at 85% 80%,var(--accent-glow),transparent 70%);opacity:.8}.page-hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(to right,var(--border) 1px,transparent 1px),linear-gradient(to bottom,var(--border) 1px,transparent 1px);background-size:64px 64px;opacity:.35;-webkit-mask-image:radial-gradient(circle at 40% 40%,#000 0%,transparent 70%);mask-image:radial-gradient(circle at 40% 40%,#000 0%,transparent 70%)}.page-hero-inner{position:relative;max-width:var(--maxw);margin:0 auto;padding-left:22px}.page-hero-inner::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:2px;background:linear-gradient(180deg,var(--accent),#f7b8c8);box-shadow:0 0 12px var(--accent-glow)}.page-eyebrow{display:inline-flex;align-items:center;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-strong);margin-bottom:6px}.page-eyebrow svg{width:13px;height:13px;flex:none;margin-right:7px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.page-title{font-size:clamp(2.2rem, 7vw, 3.4rem);font-weight:800;line-height:1.05;letter-spacing:-.035em;background:linear-gradient(120deg,var(--text) 30%,var(--accent-strong));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.page-desc{margin-top:8px;font-size:.96rem;color:var(--text-2);max-width:52ch}.main{max-width:var(--maxw);margin:0 auto;padding:8px 24px 80px}.section{padding:24px 0 36px}.section-head{position:relative;margin-bottom:20px;padding-left:18px}.section-head::before{content:'';position:absolute;left:0;top:5px;bottom:5px;width:3px;border-radius:2px;background:linear-gradient(180deg,var(--accent),#f7b8c8)}.section-label{display:inline-flex;align-items:center;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-strong);margin-bottom:4px}.section-label svg{width:13px;height:13px;flex:none;margin-right:6px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.section-title{font-size:clamp(1.35rem, 3vw, 1.7rem);font-weight:700;letter-spacing:-.02em}.section-desc{margin-top:2px;font-size:.9rem;color:var(--text-2)}.downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.dl-card{position:relative;top:0;display:flex;flex-direction:column;padding:24px 26px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;transition:top .25s var(--ease-io),box-shadow .3s ease,border-color .3s ease}.dl-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--accent),#f7b8c8);transform:scaleX(0);transform-origin:left;transition:transform .42s var(--ease-io)}.dl-card:hover{top:-3px}.dl-card.expanded{border-color:var(--accent)}.dl-card.expanded::before{transform:scaleX(1)}.dl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.dl-title-wrap{display:flex;align-items:center;gap:12px;min-width:0}.dl-icon{flex:none;width:46px;height:46px;padding:11px;display:grid;place-items:center;color:var(--accent-strong);border-radius:13px;background:linear-gradient(135deg,var(--accent-soft) 0,rgba(245,160,184,.12) 100%);border:1px solid rgba(245,160,184,.18);box-shadow:0 2px 8px rgba(245,160,184,.12);transition:transform .4s var(--ease-spring),box-shadow .3s ease}.dl-card:hover .dl-icon{transform:scale(1.1) rotate(-6deg)}.dl-icon svg{width:100%;height:100%;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.dl-name{font-size:1.05rem;font-weight:700;letter-spacing:-.012em;line-height:1.3}.dl-version{font-family:var(--mono);font-size:.72rem;font-weight:500;color:var(--accent-strong);margin-top:2px}.dl-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;padding:9px 20px;border-radius:999px;font-size:.86rem;font-weight:600;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-strong));box-shadow:0 4px 14px rgba(245,160,184,.35);transition:transform .25s var(--ease-spring),box-shadow .25s,filter .25s}.dl-btn svg{width:14px;height:14px;flex:none;margin-right:6px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.dl-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(245,160,184,.5);filter:brightness(1.05)}.dl-btn:active{transform:translateY(0)}.dl-btn--sm{padding:6px 16px;font-size:.78rem;box-shadow:0 3px 10px rgba(245,160,184,.3)}.dl-btn--sm svg{width:12px;height:12px;margin-right:5px}.dl-desc{margin-top:14px;font-size:.9rem;line-height:1.6;color:var(--text-2)}.dl-info{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.dl-info span{display:inline-flex;align-items:center;font-size:.76rem;padding:4px 12px;border-radius:999px;color:var(--text-2);background:var(--surface-2);border:1px solid var(--border)}.dl-info svg{width:12px;height:12px;flex:none;margin-right:5px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dl-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.dl-links .dl-btn{flex:1 1 auto;padding:8px 16px;font-size:.8rem}.dl-expand-head{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:0;text-align:left;border-radius:12px}.dl-chevron{flex:none;width:34px;height:34px;padding:9px;display:grid;place-items:center;color:var(--text-2);border-radius:50%;background:var(--surface-2);border:1px solid var(--border);transition:transform .4s var(--ease-spring),background-color .25s,color .25s,border-color .25s}.dl-chevron svg{width:100%;height:100%;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dl-expand-head:hover .dl-chevron{color:var(--accent-strong);border-color:var(--accent);background:var(--accent-soft)}.dl-card.expanded .dl-chevron{transform:rotate(180deg);color:var(--accent-strong);border-color:var(--accent);background:var(--accent-soft)}.dl-versions{max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--ease-out),opacity .35s ease,margin-top .35s ease}.dl-card.expanded .dl-versions{max-height:600px;opacity:1;margin-top:18px}.dl-version-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border);transition:border-color .2s ease,background-color .2s ease}.dl-version-row+.dl-version-row{margin-top:8px}.dl-version-row:hover{border-color:var(--accent)}.dl-version-name{font-size:.87rem;font-weight:500;letter-spacing:-.005em;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.footer{position:relative;padding:36px 24px 40px;margin-top:24px;text-align:center;font-size:.86rem;color:var(--text-2);border-top:1px solid var(--border)}.footer em{font-style:normal;color:var(--accent-strong);font-weight:600}.footer-meta{display:block;margin-top:9px;font-size:.78rem;line-height:1;color:var(--text-2)}.footer-ver{display:inline-block;padding:3px 9px;border:1px solid var(--border);border-radius:var(--radius-pill,999px);background:var(--surface-2);color:var(--text-2);font-weight:600;letter-spacing:.03em;vertical-align:middle}.footer-rel{display:inline-block;width:22px;height:22px;margin-left:8px;line-height:20px;text-align:center;vertical-align:middle;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--accent-strong);transition:color .25s ease,border-color .25s ease,background-color .25s ease}.footer-rel svg{display:inline-block;width:12px;height:12px;vertical-align:middle;margin:-2px 0 0}.footer-rel:hover{color:var(--accent-strong);border-color:var(--accent-strong);background:var(--accent-soft)}.footer-rel:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}.to-top{position:fixed;right:22px;bottom:22px;z-index:90;width:44px;height:44px;display:grid;place-items:center;padding:12px;border-radius:50%;background:var(--surface);color:var(--text-2);border:1px solid var(--border);box-shadow:var(--shadow-md);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,transform .3s,visibility .3s,background-color .2s,color .2s,border-color .2s}.to-top svg{width:100%;height:100%;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.to-top.show{opacity:1;visibility:visible;transform:none}.to-top:active{transform:scale(.94)}@media (hover:hover){.to-top:hover{background:var(--accent);color:#fff;border-color:var(--accent)}}[data-reveal]{opacity:0;transform:translateY(64px) scale(.97);transition:opacity .6s var(--ease-fade) var(--reveal-delay, 0ms),transform .9s var(--ease-shift) var(--reveal-delay, 0ms)}[data-reveal].from-above{transform:translateY(-64px) scale(.97)}[data-reveal].is-in{opacity:1;transform:translateY(0) scale(1)}[data-reveal].no-transition{transition:none!important}@media (max-width:720px){.mobile-menu-btn{display:grid}.nav-links{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:12px 16px 18px;max-height:calc(100vh - var(--nav-h));overflow-y:auto;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:var(--shadow-md);border-radius:0 0 20px 20px;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s ease,transform .25s ease,visibility .25s}.nav-links.open{opacity:1;visibility:visible;transform:none}.nav-links a{padding:13px;text-align:center;font-size:.95rem}.nav-actions{margin-left:0}.page-hero{padding:120px 20px 32px}.page-hero-inner{padding-left:18px}.main{padding-left:20px;padding-right:20px}.dl-head{flex-direction:column;align-items:stretch;gap:14px}.dl-head>.dl-btn{width:100%}.dl-links .dl-btn{flex:1 1 100%}.dl-version-row{padding:10px 13px}.dl-version-name{font-size:.82rem}.dl-btn--sm{padding:6px 13px;font-size:.74rem}[data-reveal]{transform:translateY(44px) scale(.98)}[data-reveal].from-above{transform:translateY(-44px) scale(.98)}[data-reveal].is-in{transform:translateY(0) scale(1)}}@media (max-width:400px){.dl-card{padding:20px 22px}.dl-version-name{font-size:.78rem}}@media (prefers-reduced-motion:reduce){*,::after,::before{animation-duration:NaNs!important;animation-iteration-count:1!important;transition-duration:NaNs!important;scroll-behavior:auto!important}[data-reveal]{opacity:1!important;transform:none!important}.navbar{transform:none!important}}.music-wrap{margin-top:2px}.dl-card--music{flex:0 0 100%;max-width:100%;margin:0}.file-list,.song-list{margin:16px 0 0;padding:2px 8px 2px 0;list-style:none;max-height:380px;overflow-y:auto;border-top:1px solid var(--border);-webkit-overflow-scrolling:touch}.file-list::-webkit-scrollbar,.song-list::-webkit-scrollbar{width:6px}.file-list::-webkit-scrollbar-thumb,.song-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}.file-row,.song-row{display:flex;align-items:baseline;padding:8px 8px;border-bottom:1px solid var(--border);border-radius:8px;font-size:.86rem;transition:background-color .22s ease,color .22s ease}.file-row:hover,.song-row:hover{background:var(--accent-soft)}.song-no{flex:none;width:34px;font-family:var(--mono);font-size:.72rem;color:var(--text-2);opacity:.65}.file-name,.song-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.song-fmt{flex:none;margin-left:10px;padding:1px 8px;border-radius:999px;font-size:.66rem;font-weight:700;letter-spacing:.04em;color:var(--accent-strong);background:var(--accent-soft);border:1px solid var(--border)}.file-size,.song-size{flex:none;margin-left:10px;min-width:62px;text-align:right;font-size:.74rem;color:var(--text-2)}@media (max-width:640px){.file-size,.song-size{display:none}.file-list,.song-list{max-height:300px}}.dl-card--wide{flex:0 0 100%;max-width:100%;margin:0;grid-column:1/-1}.dl-card--wide.expanded .dl-versions{max-height:1800px}.dl-group+.dl-group{margin-top:14px}.dl-group-name{display:flex;align-items:center;margin-bottom:7px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-strong)}.dl-group-name::before{content:'';flex:none;width:6px;height:6px;margin-right:8px;border-radius:50%;background:var(--accent)}.dl-file-size{flex:none;font-size:.74rem;color:var(--text-2)}@media (max-width:640px){.dl-file-size{display:none}}.file-group-name{margin:13px 0 3px;padding:0 8px;font-size:.7rem;font-weight:700;letter-spacing:.04em;color:var(--accent-strong);opacity:.9}.file-group-name:first-child{margin-top:0}.dl-tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.72rem;color:var(--accent-strong);background:var(--accent-soft);border:1px solid var(--border)}.dl-tags{display:flex;flex-wrap:wrap;margin:12px -4px -4px}.dl-tags>*{margin:4px}.online-hub{padding:44px 0 6px}.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.hub-card{position:relative;display:flex;flex-direction:column;gap:12px;padding:30px 26px 26px;text-decoration:none;color:var(--text);border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .4s var(--ease-out),box-shadow .4s var(--ease-out),border-color .4s var(--ease-out)}.hub-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent-strong),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease-out)}.hub-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;color:var(--accent-strong);background:linear-gradient(135deg,var(--accent-soft),var(--accent-wash));border:1px solid var(--accent-line);box-shadow:0 4px 12px var(--accent-shadow)}.hub-icon svg{width:26px;height:26px}.hub-name{font-size:1.32rem;font-weight:800;letter-spacing:-.02em}.hub-desc{font-size:.88rem;line-height:1.6;color:var(--text-2)}.hub-go{margin-top:2px;display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;color:var(--accent-strong)}.hub-go svg{width:15px;height:15px;transition:transform .3s var(--ease-out)}@media (hover:hover){.hub-card:hover{transform:translateY(-6px)}.hub-card:hover .hub-go svg{transform:translateX(4px)}}@media (max-width:720px){.hub-grid{grid-template-columns:1fr}}.online-back{display:inline-flex;align-items:center;gap:6px;margin:22px auto 0;padding:9px 18px;border:1px solid var(--accent-line,#ffb3d4);border-radius:999px;color:var(--accent-strong,#ff1f7a);text-decoration:none;font-weight:600;width:max-content}.online-back:hover{background:var(--accent-soft,#ffe1ef)}
+/* v8.4 Fix — old-engine fallback. The reveal scripts are skipped on old
+   engines, so [data-reveal] (including the three sub-project hub cards)
+   would otherwise stay at opacity:0 forever. Content visibility wins here. */
+html[data-compat="legacy"] [data-reveal],html[data-compat="legacy"] .section-head{opacity:1!important;visibility:visible!important;filter:none!important;-webkit-transform:none!important;-ms-transform:none!important;transform:none!important;-webkit-transition:none!important;transition:none!important}
+html[data-compat="legacy"] body{background:#fdfbfc;color:#1f1d1e}
+html[data-compat="legacy"] .hub-grid{display:block}
+html[data-compat="legacy"] .hub-card{display:block;background:#fff;border:1px solid #f0e6e9;border-radius:10px;padding:20px;margin:0 0 16px;box-shadow:none;opacity:1!important;transform:none!important}
+html[data-compat="legacy"] .hub-card:hover{transform:none;box-shadow:none}
+html[data-compat="legacy"] .hub-icon,html[data-compat="legacy"] .hub-name,html[data-compat="legacy"] .hub-desc,html[data-compat="legacy"] .hub-go{display:block;margin-bottom:8px}
+html[data-compat="legacy"] .hub-icon{background:#fce8ee;border:1px solid #f5a0b8;color:#c62e6c}
+html[data-compat="legacy"] .hub-name,html[data-compat="legacy"] .page-title,html[data-compat="legacy"] .section-title{color:#1f1d1e}
+html[data-compat="legacy"] .hub-desc,html[data-compat="legacy"] .page-desc,html[data-compat="legacy"] .section-desc{color:#6b6567}
+html[data-compat="legacy"] .hub-go,html[data-compat="legacy"] .online-back,html[data-compat="legacy"] .nav-brand{color:#c62e6c}
+html[data-compat="legacy"] .dl-card,html[data-compat="legacy"] .card,html[data-compat="legacy"] .contact{background:#fff;border:1px solid #f0e6e9;box-shadow:none}
+html[data-compat="legacy"] .navbar,html[data-compat="legacy"] .footer{background:#fff}
+html[data-compat="legacy"] .nav-links{top:60px;background:#fff}
+html[data-compat="legacy"] .nav-links a{color:#1f1d1e}
+html[data-compat="legacy"] .nav-links.open{opacity:1;visibility:visible;transform:none}
+html[data-compat="legacy"] .expanded .dl-versions{max-height:none;opacity:1;margin-top:18px}
+/* layer: aesthetic.css */
+:root{--fx-ease:cubic-bezier(.22, 1, .36, 1);--fx-ease-soft:cubic-bezier(.4, 0, .2, 1);--fx-spring:cubic-bezier(.34, 1.46, .64, 1);--fx-silk:cubic-bezier(.32, .72, 0, 1);--fx-breath:cubic-bezier(.45, 0, .55, 1);--fx-wash:rgba(198, 46, 108, .22);--fx-wash-2:rgba(168, 85, 247, .34);--fx-glow:rgba(198, 46, 108, .52);--fx-halo:rgba(198, 46, 108, .62);--fx-wash-3:rgba(255, 138, 76, .30);--accent:#c62e6c;--accent-strong:#c62e6c;--accent-soft:#fbe4ee;--accent-wash:rgba(198, 46, 108, .16);--accent-line:rgba(198, 46, 108, .35);--accent-shadow:rgba(198, 46, 108, .20);--accent-glow:rgba(198, 46, 108, .45)}.fx-aurora{position:fixed;inset:-18vmax;z-index:-1;overflow:hidden;pointer-events:none}.fx-aurora i{position:absolute;display:block;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}.fx-aurora i:first-child{width:46vmax;height:46vmax;left:-8vmax;top:-12vmax;background:radial-gradient(circle at 40% 40%,var(--fx-glow),transparent 66%);animation:fxDrift1 30s var(--fx-breath) infinite alternate}.fx-aurora i:nth-child(2){width:38vmax;height:38vmax;right:-6vmax;top:8vmax;background:radial-gradient(circle at 55% 45%,var(--fx-wash-2),transparent 68%);animation:fxDrift2 36s var(--fx-breath) infinite alternate}.fx-aurora i:nth-child(3){width:42vmax;height:42vmax;left:22vmax;bottom:-18vmax;background:radial-gradient(circle at 50% 50%,var(--fx-glow),transparent 70%);animation:fxDrift3 42s var(--fx-breath) infinite alternate}@keyframes fxDrift1{0%{transform:translate3d(0,0,0) scale(1);opacity:.5}50%{transform:translate3d(7vw,5vh,0) scale(1.16);opacity:.62}100%{transform:translate3d(-4vw,-4vh,0) scale(.94);opacity:.5}}@keyframes fxDrift2{0%{transform:translate3d(0,0,0) scale(1.05);opacity:.46}50%{transform:translate3d(-8vw,8vh,0) scale(.92);opacity:.6}100%{transform:translate3d(5vw,-6vh,0) scale(1.18);opacity:.46}}@keyframes fxDrift3{0%{transform:translate3d(0,0,0) scale(.95);opacity:.42}50%{transform:translate3d(-6vw,-7vh,0) scale(1.14);opacity:.58}100%{transform:translate3d(6vw,3vh,0) scale(1);opacity:.42}}.fx-aurora i:nth-child(4){width:34vmax;height:34vmax;right:12vmax;bottom:6vmax;background:radial-gradient(circle at 50% 50%,var(--fx-wash-3),transparent 70%);animation:fxDrift4 48s var(--fx-breath) infinite alternate}@keyframes fxDrift4{0%{transform:translate3d(0,0,0) scale(1);opacity:.3}50%{transform:translate3d(-7vw,-5vh,0) scale(1.1);opacity:.46}100%{transform:translate3d(5vw,4vh,0) scale(.9);opacity:.3}}.fx-grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.035;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='140' height='140' filter='url(%23g)'/></svg>");background-size:180px 180px}.fx-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:120;pointer-events:none;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--accent),var(--accent-strong),var(--accent));box-shadow:0 0 14px var(--fx-halo)}.fx-progress::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);transform:translateX(-120%)}.fx-progress.is-active::after{animation:fxProgSheen 2.6s var(--fx-ease-soft) infinite}@keyframes fxProgSheen{0%{transform:translateX(-120%)}100%,55%{transform:translateX(420%)}}.navbar::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent 0,var(--accent) 50%,transparent 100%);opacity:0;transform:scaleX(.12);transform-origin:50% 50%;transition:opacity .6s var(--fx-ease),transform 1.1s var(--fx-ease)}.navbar.scrolled::after{opacity:.9;transform:scaleX(1)}.navbar.scrolled{box-shadow:0 10px 34px rgba(220,140,165,.14)}@media (min-width:721px){.nav-links{position:relative}}.fx-nav-pill{position:absolute;z-index:-1;top:0;left:0;height:0;border-radius:999px;background:var(--accent-soft);opacity:0;pointer-events:none;transform:translate3d(0,0,0);transition:transform .5s var(--fx-ease),width .5s var(--fx-ease),height .5s var(--fx-ease),opacity .35s var(--fx-ease)}.nav-links.fx-has-pill a.active{background-color:transparent}@media (max-width:720px){.fx-nav-pill{display:none!important}}[data-reveal]{transition:opacity 1.05s var(--fx-silk) var(--fx-d, 0ms),transform 1.1s var(--fx-silk) var(--fx-d, 0ms),filter .85s var(--fx-silk) var(--fx-d, 0ms)}.fx-on [data-reveal]:not(.is-in):not(.fx-in){opacity:0;transform:perspective(1200px) rotateX(4deg) translate3d(0,34px,0) scale(.985);transform-origin:50% 100%}.fx-on [data-reveal].from-above:not(.is-in):not(.fx-in){transform:perspective(1200px) rotateX(-4deg) translate3d(0,-34px,0) scale(.985);transform-origin:50% 0}@supports (filter:blur(2px)){.fx-on [data-reveal]:not(.is-in):not(.fx-in){filter:blur(6px)}}.fx-on [data-reveal].fx-in,.fx-on [data-reveal].is-in{opacity:1;filter:blur(0px)}.fx-on [data-reveal].fx-done{filter:none}.section-head.fx-in::before{animation:fxBarGrow 1s var(--fx-ease) both}@keyframes fxBarGrow{from{transform:scaleY(0);transform-origin:50% 0}to{transform:scaleY(1);transform-origin:50% 0}}.section-head.fx-in .section-label{animation:fxLabelIn 1s var(--fx-silk) .06s both}@keyframes fxLabelIn{from{opacity:0;letter-spacing:.42em;transform:translate3d(0,7px,0)}to{opacity:1;letter-spacing:.16em;transform:none}}.section-head.fx-in .section-title{animation:fxTitleIn 1.05s var(--fx-silk) .16s both}@keyframes fxTitleIn{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}.fx-on .footer.fx-in::before{animation:fxLineOpen 1.15s var(--fx-silk) .1s both}@keyframes fxLineOpen{from{transform:translateX(-50%) scaleX(.18);opacity:0}to{transform:translateX(-50%) scaleX(1);opacity:.75}}[data-fx-tilt]{transform-style:preserve-3d;transition:box-shadow .45s var(--fx-ease-soft),border-color .45s var(--fx-ease-soft)}[data-fx-tilt].fx-tilting{will-change:transform}.dl-card[data-fx-tilt]{transition:top .35s var(--fx-ease-soft),box-shadow .45s var(--fx-ease-soft),border-color .45s var(--fx-ease-soft)}[data-fx-magnet]{transition:box-shadow .35s var(--fx-ease-soft),background-color .35s,color .35s,border-color .35s}[data-fx-magnet].fx-magneting{will-change:transform}.fx-sheen{position:relative;overflow:hidden}.fx-sheen::after{content:'';position:absolute;top:0;bottom:0;left:0;width:38%;pointer-events:none;opacity:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-170%) skewX(-16deg)}.fx-sheen:hover::after{animation:fxSheen 1.15s var(--fx-ease-soft)}@keyframes fxSheen{0%{transform:translateX(-170%) skewX(-16deg);opacity:0}18%{opacity:.95}100%{transform:translateX(340%) skewX(-16deg);opacity:0}}.fx-ripple-host{position:relative;overflow:hidden}.fx-ripple{position:absolute;border-radius:50%;pointer-events:none;opacity:.85;background:radial-gradient(circle,var(--fx-halo),transparent 68%);transform:translate(-50%,-50%) scale(0);animation:fxRipple .85s var(--fx-silk) forwards}@keyframes fxRipple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}.fx-cursor,.fx-cursor-dot{position:fixed;top:0;left:0;z-index:10000;border-radius:50%;pointer-events:none;will-change:transform}.fx-cursor{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--accent);opacity:.5;transition:opacity .35s var(--fx-ease-soft),background-color .35s var(--fx-ease-soft)}.fx-cursor.is-active{background:var(--fx-wash);opacity:.8}.fx-cursor-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:var(--accent-strong);opacity:.9}@media (hover:none),(pointer:coarse){.fx-cursor,.fx-cursor-dot{display:none!important}}@keyframes fxSpin{to{transform:rotate(360deg)}}.footer{position:relative}.footer::before{content:'';position:absolute;top:-1px;left:50%;width:min(460px,82%);height:1px;transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.75}.to-top::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--accent);opacity:0;pointer-events:none}.to-top.show::after{animation:fxRing 3.4s var(--fx-breath) 1s infinite}@keyframes fxRing{0%{transform:scale(.85);opacity:.55}70%{transform:scale(1.18);opacity:0}100%{transform:scale(1.18);opacity:0}}@supports (filter:blur(2px)){.fx-on .hero-title{filter:drop-shadow(0 12px 28px rgba(245, 160, 184, .34)) drop-shadow(0 0 46px rgba(245, 160, 184, .22))}}.fx-on [data-fx].fx-in>:not(.fx-ripple):not(.dl-versions){animation:fxChildIn 1s var(--fx-silk) both}.fx-on [data-fx].fx-in>:first-child{animation-delay:.09s}.fx-on [data-fx].fx-in>:nth-child(2){animation-delay:.18s}.fx-on [data-fx].fx-in>:nth-child(3){animation-delay:.27s}.fx-on [data-fx].fx-in>:nth-child(4){animation-delay:.36s}.fx-on [data-fx].fx-in>:nth-child(5){animation-delay:.45s}.fx-on [data-fx].fx-in>:nth-child(6){animation-delay:.54s}.fx-on [data-fx].fx-in>.icon-badge{animation-name:fxBadgeIn;animation-timing-function:var(--fx-spring)}@keyframes fxChildIn{from{opacity:0;transform:translate3d(0,14px,0) scale(.985)}to{opacity:1;transform:none}}@keyframes fxBadgeIn{from{opacity:0;transform:translate3d(0,10px,0) scale(.68) rotate(-14deg)}to{opacity:1;transform:none}}.fx-on [data-fx].fx-settled>*{animation:none}[data-fx-tilt]{transform:translate3d(0,0,0) scale(var(--fx-scale,1))}#loader{isolation:isolate}.fx-load-halo{position:absolute;left:50%;top:46%;width:340px;height:340px;margin:-170px 0 0 -170px;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--fx-glow) 0,transparent 68%);filter:blur(26px);animation:fxLoadHalo 4.8s var(--fx-breath) infinite}@keyframes fxLoadHalo{0%,100%{transform:scale(.84);opacity:.45}50%{transform:scale(1.14);opacity:.95}}.fx-load-ring{position:absolute;left:50%;top:46%;width:420px;height:420px;margin:-210px 0 0 -210px;z-index:-1;border-radius:50%;pointer-events:none;opacity:.34;background:conic-gradient(from 0deg,transparent 58%,var(--accent) 74%,var(--accent-strong) 88%,transparent 100%);-webkit-mask:radial-gradient(circle,transparent 78.4%,#000 78.6%,#000 79.6%,transparent 79.8%);mask:radial-gradient(circle,transparent 78.4%,#000 78.6%,#000 79.6%,transparent 79.8%);animation:fxSpin 9s linear infinite}.fx-load-ring-2{position:absolute;left:50%;top:46%;width:300px;height:300px;margin:-150px 0 0 -150px;z-index:-1;border-radius:50%;pointer-events:none;opacity:.26;background:conic-gradient(from 180deg,transparent 60%,var(--accent-strong) 80%,transparent 96%);-webkit-mask:radial-gradient(circle,transparent 85%,#000 85.4%,#000 86.4%,transparent 86.8%);mask:radial-gradient(circle,transparent 85%,#000 85.4%,#000 86.4%,transparent 86.8%);animation:fxSpinRev 6s linear infinite}@keyframes fxSpinRev{to{transform:rotate(-360deg)}}.loader-logo.fx-logo{animation:fxLogoIn 1.6s var(--fx-silk) both,fxLogoFloat 5s var(--fx-breath) 1.6s infinite}@keyframes fxLogoIn{0%{opacity:0;transform:translateY(24px) scale(.94);filter:blur(14px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}@keyframes fxLogoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.012)}}.fx-load-dots{display:flex;align-items:center;gap:9px;margin-top:26px}.fx-load-dots i{width:7px;height:7px;border-radius:50%;background:var(--accent-strong);opacity:.28;animation:fxDotPulse 1.7s var(--fx-breath) infinite}.fx-load-dots i:nth-child(2){animation-delay:.19s}.fx-load-dots i:nth-child(3){animation-delay:.38s}@keyframes fxDotPulse{0%,100%{transform:scale(.72);opacity:.26}42%{transform:scale(1.18);opacity:1}}#loader.fx-out{animation:fxLoaderOut 1.24s var(--fx-silk) forwards!important}@keyframes fxLoaderOut{0%{opacity:1;transform:scale(1);clip-path:circle(140% at 50% 46%);filter:blur(0)}26%{opacity:1;transform:scale(1.014);clip-path:circle(140% at 50% 46%);filter:blur(0)}62%{opacity:1;transform:scale(1.036);clip-path:circle(76% at 50% 46%);filter:blur(0)}100%{opacity:0;transform:scale(1.07);clip-path:circle(0% at 50% 46%);filter:blur(6px)}}#loader.fx-out .loader-logo{animation:fxLogoOut .8s var(--fx-silk) forwards}@keyframes fxLogoOut{to{transform:translateY(-16px) scale(.9);opacity:0;filter:blur(6px)}}#loader.fx-out .fx-load-dots,#loader.fx-out .fx-load-ring,#loader.fx-out .fx-load-ring-2{animation:fxFadeQuick .52s var(--fx-silk) forwards}@keyframes fxFadeQuick{to{opacity:0;transform:scale(.94)}}#loader.fx-out .fx-load-halo{animation:fxFadeQuick .8s var(--fx-ease) forwards}@media (max-width:720px){.fx-load-ring{width:300px;height:300px;margin:-150px 0 0 -150px}.fx-load-halo{width:260px;height:260px;margin:-130px 0 0 -130px}}.fx-hero-orb{position:absolute;z-index:-1;top:14%;left:58%;width:40vmax;height:40vmax;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 50% 50%,var(--fx-wash-2),transparent 68%);filter:blur(50px);opacity:.5;will-change:transform;animation:fxOrbFloat 18s var(--fx-breath) infinite alternate}@keyframes fxOrbFloat{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-8vw,6vh,0) scale(1.12)}}@media (max-width:720px){.fx-hero-orb{opacity:.34}}@media (max-width:720px){.fx-grain{display:none}.fx-aurora i{filter:blur(40px);opacity:.42}.fx-aurora i:nth-child(3){display:none}}html.fx-paused *,html.fx-paused *::before,html.fx-paused *::after{animation-play-state:paused!important}@media (prefers-reduced-motion:reduce){.fx-aurora,.fx-cursor,.fx-cursor-dot,.fx-grain,.fx-hero-orb,.fx-load-dots,.fx-load-halo,.fx-load-ring,.fx-load-ring-2{display:none!important}#loader.fx-out,#loader.fx-out .fx-load-dots,#loader.fx-out .loader-logo{animation:none!important}.fx-on [data-reveal],.fx-on [data-reveal].from-above{opacity:1!important;transform:none!important;filter:none!important}.fx-on [data-fx]>*{opacity:1!important;transform:none!important;animation:none!important}.footer.fx-in::before,.section-head.fx-in .section-label{animation:none!important;letter-spacing:.16em!important}[data-fx-magnet],[data-fx-tilt]{transform:none!important}.to-top::after{display:none}}
+/* layer: polish.css */
+/* v8.3 polish layer — 统一视觉增强，不改业务结构 */
+:root{
+  --pl-radius-sm:10px; --pl-radius:16px; --pl-radius-lg:22px;
+  --pl-ring:0 0 0 3px rgba(198,46,108,.28);
+  --pl-ease:cubic-bezier(.22,1,.36,1);
+  --pl-dur:.22s;
+}
+html{ -webkit-text-size-adjust:100%; text-rendering:optimizeLegibility; scroll-behavior:smooth; }
+body{ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+::selection{ background:var(--accent-wash,rgba(198,46,108,.16)); color:inherit; }
+
+
+/* 统一焦点可见性，键盘可达 */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+  outline:none; box-shadow:var(--pl-ring); border-radius:var(--pl-radius-sm);
+}
+
+
+/* 链接与按钮的通用过渡 */
+a,button{ transition:color var(--pl-dur) var(--pl-ease),background-color var(--pl-dur) var(--pl-ease),border-color var(--pl-dur) var(--pl-ease),box-shadow var(--pl-dur) var(--pl-ease),transform var(--pl-dur) var(--pl-ease); }
+a:active,button:active{ transform:translateY(1px); }
+
+/* 卡片过渡（悬停只保留位移反馈，不改变边框、背景与阴影） */
+article.card,.card,.panel,.box{
+  transition:transform var(--pl-dur) var(--pl-ease),box-shadow var(--pl-dur) var(--pl-ease),border-color var(--pl-dur) var(--pl-ease);
+}
+
+/* 图片与媒体自适应 */
+img,video,canvas,svg{ max-width:100%; height:auto; }
+img{ background:transparent; }
+
+/* 滚动条（WebKit） */
+*::-webkit-scrollbar{ width:10px; height:10px; }
+*::-webkit-scrollbar-track{ background:transparent; }
+*::-webkit-scrollbar-thumb{
+  background:var(--accent-line,rgba(198,46,108,.35)); border-radius:999px;
+  border:2px solid transparent; background-clip:padding-box;
+}
+*::-webkit-scrollbar-thumb:hover{ background:var(--accent,rgba(198,46,108,.6)); background-clip:padding-box; }
+
+
+html{ scrollbar-width:thin; scrollbar-color:var(--accent-line,rgba(198,46,108,.35)) transparent; }
+
+/* 标题与正文可读性微调 */
+h1,h2,h3,h4{ text-wrap:balance; }
+p,li{ text-wrap:pretty; }
+
+/* 键盘/触屏可达热区最小尺寸 */
+button,.btn,[role=button]{ min-height:36px; }
+
+/* 动效降级统一 */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  a,button,article.card,.card{ transition:none !important; }
+  a:active,button:active{ transform:none !important; }
+}
+
+/* 移动端细节 */
+@media (max-width:720px){
+  body{ padding-left:var(--gutter); padding-right:var(--gutter); }
+  h1{ letter-spacing:.01em; }
+}
+
+/* 打印 */
+@media print{
+  .fx-aurora,.fx-grain,.fx-progress,.to-top{ display:none !important; }
+  body{ background:#fff !important; color:#000 !important; }
+  a[href^="http"]::after{ content:" (" attr(href) ")"; font-size:.85em; color:#555; }
+}
+/* layer: glow-fx.css */
+/*!
+ * glow-fx.css — v8.5 conditional light effects
+ *
+ * ALL rules are gated behind html[data-glow="on"], which is set only by
+ * assets/glow-fx.js after a capability + performance check. With no marker
+ * this stylesheet is a complete no-op: no layout change, no extra paint,
+ * no effect on legacy / low-end devices.
+ *
+ * Design constraints:
+ *   - Decorative only. No pseudo-elements that are already owned by
+ *     index*.css / online-base.css / aesthetic.css are reused.
+ *   - Animated properties are limited to transform, opacity and
+ *     background-position (small surfaces only); no animated filters,
+ *     box-shadows or full-page repaints.
+ *   - Every decorative layer is pointer-events:none.
+ *   - Honours prefers-reduced-motion, visibility pause and print.
+ */
+/* Even the custom properties are scoped to the marker, so on a device that
+   fails the capability check this stylesheet has literally zero effect. */
+html[data-glow="on"] {
+  --glow-pink: 198, 46, 108;
+  --glow-lilac: 186, 140, 255;
+}
+
+/* ------------------------------------------------------------------ aurora */
+/* z-index:0 puts the layer above the body background; content containers are
+   lifted to z-index:1 below. No element is re-positioned if it is already
+   fixed / sticky (navbar, to-top already carry high z-index). */
+html[data-glow="on"] body::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  /* v8.3 already renders fx-aurora at z-index:-1. Static sources here are
+     kept deliberately faint; the pointer-tracked source is the main effect. */
+  background:
+    radial-gradient(620px circle at var(--px, 50%) var(--py, 22%), rgba(var(--glow-pink), .16), transparent 68%),
+    radial-gradient(780px circle at 14% 84%, rgba(255, 150, 190, .09), transparent 70%),
+    radial-gradient(700px circle at 86% 12%, rgba(var(--glow-lilac), .07), transparent 70%);
+  background-repeat: no-repeat;
+  animation: glowDrift 22s ease-in-out infinite alternate,
+             glowFadeIn .9s ease-out both;
+  will-change: transform;
+}
+
+
+
+/* Lift real content above the aurora. Selectors cover every site page. */
+html[data-glow="on"] #blog,
+html[data-glow="on"] .hero,
+html[data-glow="on"] .page-hero,
+html[data-glow="on"] .main,
+html[data-glow="on"] .footer,
+html[data-glow="on"] .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------- navbar beam */
+html[data-glow="on"] .navbar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  opacity: .9;
+  background: linear-gradient(90deg,
+    transparent 0%, rgba(var(--glow-pink), 0) 18%,
+    rgba(255, 130, 185, .95) 50%,
+    rgba(var(--glow-pink), 0) 82%, transparent 100%);
+  background-size: 200% 100%;
+  animation: glowBeam 6.5s linear infinite;
+}
+
+/* ------------------------------------------------- card hover (no glow) */
+/* Card hover intentionally has no pointer halo, background tint, border or
+   bloom shadow: cards must keep their default look while hovered. */
+html[data-glow="on"] .dl-btn:hover,
+html[data-glow="on"] .btn-primary:hover,
+html[data-glow="on"] .online-back:hover,
+html[data-glow="on"] .back:hover {
+  box-shadow: 0 0 20px rgba(var(--glow-pink), .42);
+}
+
+/* -------------------------------------------------------------- typography */
+/* NOTE: never set `animation` on .hero-title here. The entrance animation
+   (heroUp, in index*.css) is what lifts the title from opacity:0; an
+   animation shorthand here would override it and hide "MeowRc" forever. */
+html[data-glow="on"] .page-title,
+html[data-glow="on"] .section-title {
+  animation: glowPulse 5.5s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------- keyframes */
+@keyframes glowDrift {
+  0%   { transform: translate3d(-2%, -1%, 0) scale(1); }
+  100% { transform: translate3d(2%, 1.5%, 0) scale(1.06); }
+}
+
+@keyframes glowFadeIn {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes glowBeam {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 0 0 rgba(var(--glow-pink), 0); }
+  50%      { text-shadow: 0 0 22px rgba(var(--glow-pink), .34); }
+}
+
+/* ------------------------------------------------- pauses and degradation */
+html[data-glow-paused] body::before,
+html[data-glow-paused] .navbar::before,
+html[data-glow-paused] .page-title,
+html[data-glow-paused] .section-title {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-glow="on"] body::before,
+  html[data-glow="on"] .navbar::before,
+  html[data-glow="on"] .page-title,
+  html[data-glow="on"] .section-title {
+    animation: none !important;
+  }
+}
+
+@media print {
+  html[data-glow="on"] body::before,
+  html[data-glow="on"] .navbar::before {
+    display: none !important;
+  }
+}
+/* layer: compat-android7.css */
+/*!
+ * compat-android7.css — capability fallbacks for legacy engines
+ *
+ * Covers Android 7 / Chrome 51~56 WebView, EdgeHTML 18 ("Edge 2019"),
+ * Chrome 57~83 and equivalent engines.
+ *
+ * Everything is gated behind either @supports NOT or a marker set by
+ * compat-detect.js, so capable browsers are completely unaffected.
+ * No UA sniffing in CSS.
+ *
+ * Key correction in v10: the previous release bundled flex `gap` and gradient
+ * text fixes inside `@supports not (display:grid)`. EdgeHTML 18 and Chrome
+ * 57~83 DO support Grid, so those fixes never applied even though they lack
+ * flex gap, `inset`, `clamp()` and `min()` — producing the reported layout
+ * errors. Each fallback is now gated on its own capability.
+ */
+
+/* 1. clamp() — Chrome 79+/EdgeHTML never. A dropped font-size declaration
+      makes headings fall back to an inherited, much smaller size. */
+@supports not (font-size: clamp(1rem, 2vw, 3rem)) {
+  .loader-logo  { font-size: 2.2rem; }
+  .hero-title    { font-size: 3rem; }
+  .hero-subtitle { font-size: 2.5rem; }
+  .hero-eyebrow  { font-size: .95rem; }
+  .page-title    { font-size: 2.2rem; }
+  .section-title { font-size: 1.5rem; }
+}
+
+/* 1b. min()/max() — Chrome 79+/EdgeHTML never. A dropped width declaration
+       collapses the loader bar and the footer ornament. */
+@supports not (width: min(1px, 2px)) {
+  .footer::before { width: 82%; max-width: 460px; }
+}
+
+/* 2. backdrop-filter — Chrome 76+. A semi-transparent navbar without the
+      blur lets page content bleed through, which hurts text contrast. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .navbar { background: #fff !important; }
+  
+  
+  
+}
+
+/* 3. CSS Grid — Chrome 57-/EdgeHTML 15-. Grid containers collapse to inline
+      flow; fall back to a readable vertical stack. */
+@supports not (display: grid) {
+  .hub-grid, .projects, .post-list, .downloads, .grid { display: block; }
+  .hub-card, .project, .post, .dl-card, .card {
+    display: block;
+    width: auto;
+    max-width: none;
+    margin: 0 0 16px;
+  }
+  .hub-icon, .hub-name, .hub-desc, .hub-go { display: block; margin-bottom: 8px; }
+  .btns { display: block; }
+  .btn { display: inline-block; margin: 4px 8px 4px 0; }
+  .nav-links, .navbar-inner { display: block; }
+  .nav-links li { display: inline-block; }
+  .dl-card--wide, .dl-card--music { width: auto; }
+}
+
+/* 4. `inset` shorthand — Chrome 87+/EdgeHTML never. The homepage navbar uses
+      `inset:0 0 auto`, hero layers and #loader use `inset:0`; without these
+      declarations the fixed navbar loses its position entirely and the
+      decorative layers collapse to auto-positioned boxes. */
+@supports not (inset: 0) {
+  #loader, .hero::before, .hero::after,
+  .hero-particles, .page-hero::before, .page-hero::after,
+  .fx-grain, .fx-progress::after {
+    top: 0; left: 0; right: 0; bottom: 0;
+  }
+  .navbar { top: 0; left: 0; right: 0; bottom: auto; }
+  .fx-aurora { top: -18vmax; left: -18vmax; right: -18vmax; bottom: -18vmax; }
+  .to-top::after { top: -5px; left: -5px; right: -5px; bottom: -5px; }
+}
+
+/* 5. Flex `gap` — Chrome 84+/EdgeHTML never. `@supports` cannot detect this
+      reliably (grid `gap` returns true on those engines), so compat-detect.js
+      measures a real flex row and sets data-no-flex-gap. Unlike the previous
+      release this block applies to EVERY legacy engine, including ones that
+      support CSS Grid. Row containers get horizontal spacing, column
+      containers get vertical spacing. */
+html[data-no-flex-gap] .navbar-inner > * + *,
+html[data-no-flex-gap] .nav-links > * + *,
+html[data-no-flex-gap] .nav-actions > * + *,
+html[data-no-flex-gap] .tags > * + *,
+html[data-no-flex-gap] .contact-row > * + *,
+html[data-no-flex-gap] .contact-socials > * + *,
+html[data-no-flex-gap] .dl-head > * + *,
+html[data-no-flex-gap] .dl-title-wrap > * + *,
+html[data-no-flex-gap] .dl-info > * + *,
+html[data-no-flex-gap] .dl-links > * + *,
+html[data-no-flex-gap] .dl-expand-head > * + *,
+html[data-no-flex-gap] .dl-version-row > * + *,
+html[data-no-flex-gap] .hub-go > * + *,
+html[data-no-flex-gap] .online-back > * + *,
+html[data-no-flex-gap] .fx-load-dots > * + *,
+html[data-no-flex-gap] .btns > * + * {
+  margin-left: 10px;
+}
+html[data-no-flex-gap] .hub-card > * + *,
+html[data-no-flex-gap] .post-list > * + *,
+html[data-no-flex-gap] .projects > * + *,
+html[data-no-flex-gap] .hub-grid > * + *,
+html[data-no-flex-gap] .downloads > * + * {
+  margin-top: 14px;
+}
+
+/* 6. Gradient-clipped headings. On engines without background-clip:text the
+      -webkit-text-fill-color:transparent declaration hides the text entirely.
+      A solid-colour fallback keeps the title visible. */
+@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+  .loader-logo em, .hero-title, .page-title {
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    color: var(--accent-strong);
+  }
+}
+
+/* 7. On engines WITH background-clip:text but without Grid, a sweep animation
+      that pushes the gradient past 100% can leave transparent text invisible.
+      Kept as its own rule so Grid-capable legacy engines are not affected. */
+@supports not (display: grid) {
+  .hero-title, .page-title { background-position: 0% 50% !important; }
+  .page-enter .hero-title { animation-name: heroUp !important; }
+}
+/* layer: mobile-perf.css */
+/*!
+ * mobile-perf.css — Android mobile rendering budget (v8.7)
+ *
+ * Every rule is gated behind html[data-perf="mobile"], set by mobile-perf.js.
+ * Desktop / iOS / Android TV see no difference.
+ *
+ * Targets the real frame-time costs on Android GPUs:
+ *   - large-area blur filters and mix-blend-mode layers
+ *   - backdrop-filter on fixed navbars (repaints on every scroll)
+ *   - infinite transform/opacity animations on full-viewport decorations
+ *   - reveal transitions with filter:blur(6px)
+ *   - unnecessary will-change compositing layers
+ * Content visibility is never delegated to JavaScript on these devices.
+ */
+
+/* 1. Remove GPU-expensive decoration layers entirely. These are created by
+      aesthetic.js / glow-fx.css and are purely cosmetic. */
+html[data-perf="mobile"] .fx-aurora,
+html[data-perf="mobile"] .fx-grain,
+html[data-perf="mobile"] .fx-hero-orb,
+html[data-perf="mobile"] .fx-progress,
+html[data-perf="mobile"] .fx-cursor,
+html[data-perf="mobile"] .fx-cursor-dot,
+html[data-perf="mobile"] .fx-ripple,
+html[data-perf="mobile"] .fx-nav-pill,
+html[data-perf="mobile"] .fx-load-dots,
+html[data-perf="mobile"] .fx-load-halo,
+html[data-perf="mobile"] .fx-load-ring,
+html[data-perf="mobile"] .fx-load-ring-2,
+html[data-perf="mobile"] .hero-particles,
+html[data-perf="mobile"] body::before,
+html[data-perf="mobile"] .navbar::before {
+  display: none !important;
+}
+
+/* 2. Stop infinite animations. Entrance animations are also removed so the
+      first screen paints immediately; static opacity fallbacks keep text
+      visible (see .hero-title{opacity:1} added in v8.6). */
+html[data-perf="mobile"] .hero-eyebrow,
+html[data-perf="mobile"] .hero-subtitle,
+html[data-perf="mobile"] .hero-title,
+html[data-perf="mobile"] .scroll-hint,
+html[data-perf="mobile"] .page-title,
+html[data-perf="mobile"] .section-title,
+html[data-perf="mobile"] .hero-caret,
+html[data-perf="mobile"] .section-head::before {
+  animation: none !important;
+}
+html[data-perf="mobile"] .hero-eyebrow,
+html[data-perf="mobile"] .hero-subtitle,
+html[data-perf="mobile"] .hero-title,
+html[data-perf="mobile"] .scroll-hint {
+  opacity: 1 !important;
+  -webkit-transform: none !important;
+  transform: none !important;
+}
+
+/* 3. Content-first: reveal elements must not depend on a successful
+      IntersectionObserver / classList run, and must never animate blur. */
+html[data-perf="mobile"] [data-reveal],
+html[data-perf="mobile"] .section-head {
+  opacity: 1 !important;
+  visibility: visible !important;
+  -webkit-transform: none !important;
+  transform: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+/* 4. Fixed navbars with backdrop-filter force a full-viewport blur on every
+      scroll frame. Use an opaque background instead. */
+html[data-perf="mobile"] .navbar{
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: #fff !important;
+}
+
+
+
+/* 5. Drop shadows, hover transforms and text-gradient filters. Touch devices
+      have no hover state, so these only cost paint without adding value. */
+html[data-perf="mobile"] .card,
+html[data-perf="mobile"] .dl-card,
+html[data-perf="mobile"] .hub-card,
+html[data-perf="mobile"] .project,
+html[data-perf="mobile"] .post,
+html[data-perf="mobile"] .contact,
+html[data-perf="mobile"] .to-top {
+  box-shadow: none !important;
+}
+html[data-perf="mobile"] .card:hover,
+html[data-perf="mobile"] .dl-card:hover,
+html[data-perf="mobile"] .hub-card:hover,
+html[data-perf="mobile"] .project:hover,
+html[data-perf="mobile"] .post:hover {
+  -webkit-transform: none !important;
+  transform: none !important;
+  box-shadow: none !important;
+  top: auto;
+}
+html[data-perf="mobile"] .hero-title,
+html[data-perf="mobile"] .page-title {
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+
+/* 6. Release compositing hints. On constrained GPUs, many will-change layers
+      consume memory and can make scrolling slower, not faster. */
+html[data-perf="mobile"] .fx-aurora i,
+html[data-perf="mobile"] .fx-hero-orb,
+html[data-perf="mobile"] [data-reveal],
+html[data-perf="mobile"] .hero-inner,
+html[data-perf="mobile"] .navbar {
+  will-change: auto !important;
+}
+
+/* 7. Low-tier devices: remove the remaining transitions and convert
+      background-clip:text headings to solid colour (no gradient repaint).
+      The loader is still removed by the page's own JS setTimeout, so
+      disabling its transition is safe. */
+html[data-perf="mobile"][data-perf-tier="low"] a,
+html[data-perf="mobile"][data-perf-tier="low"] button,
+html[data-perf="mobile"][data-perf-tier="low"] .card,
+html[data-perf="mobile"][data-perf-tier="low"] .dl-card,
+html[data-perf="mobile"][data-perf-tier="low"] #loader {
+  transition: none !important;
+}
+html[data-perf="mobile"][data-perf-tier="low"] .hero-title,
+html[data-perf="mobile"][data-perf-tier="low"] .page-title {
+  background: none !important;
+  -webkit-text-fill-color: #c62e6c !important;
+  color: #c62e6c !important;
+}
+
+
+/* 8. Respect the system preference as a second layer of defence. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-perf="mobile"] *,
+  html[data-perf="mobile"] *::before,
+  html[data-perf="mobile"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* layer: ios-adapt.css */
+/*!
+ * ios-adapt.css — safe-area layout for iOS, iPhone X and later (v8.8)
+ *
+ * Every rule is gated behind html[data-ios="1"], set by ios-adapt.js.
+ * env() values include 0px fallbacks, so engines without safe-area support
+ * keep the original geometry. Non-iOS devices are completely untouched.
+ *
+ * Why this file exists: index-apple.css already covers the root iOS variant,
+ * but the seven /online/ pages share online-base.css, which has no safe-area
+ * rules, and their viewport lacked viewport-fit=cover. On iPhone X and later
+ * the fixed navbar was overlapped by the status bar / notch and the floating
+ * buttons sat under the Home Indicator.
+ */
+
+/* 1. Fixed navbar: extend under the status bar without covering content.
+      constant() covers iOS 11.0~11.2; env() covers 11.2+ and later. */
+html[data-ios="1"] .navbar {
+  padding-top: constant(safe-area-inset-top);
+  padding-top: env(safe-area-inset-top, 0px);
+  height: calc(var(--nav-h, 64px) + constant(safe-area-inset-top));
+  height: calc(var(--nav-h, 64px) + env(safe-area-inset-top, 0px));
+}
+html[data-ios="1"] .navbar-inner {
+  padding-left: calc(24px + env(safe-area-inset-left, 0px));
+  padding-right: calc(24px + env(safe-area-inset-right, 0px));
+}
+
+/* 2. Collapsed mobile menu sits below the taller navbar. */
+html[data-ios="1"] .nav-links {
+  top: calc(var(--nav-h, 64px) + env(safe-area-inset-top, 0px));
+  padding-left: calc(16px + env(safe-area-inset-left, 0px));
+  padding-right: calc(16px + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+/* 3. Hero content clears the taller fixed navbar. */
+html[data-ios="1"] .page-hero {
+  padding-top: calc(136px + env(safe-area-inset-top, 0px));
+  padding-left: calc(24px + env(safe-area-inset-left, 0px));
+  padding-right: calc(24px + env(safe-area-inset-right, 0px));
+}
+html[data-ios="1"] .hero-inner {
+  padding-top: calc(120px + env(safe-area-inset-top, 0px));
+  padding-left: calc(var(--gutter, 24px) + env(safe-area-inset-left, 0px));
+  padding-right: calc(var(--gutter, 24px) + env(safe-area-inset-right, 0px));
+}
+
+/* 4. Main content / footer: landscape notch on the sides, Home Indicator at
+      the bottom. Individual longhand properties preserve existing padding-top. */
+html[data-ios="1"] .main {
+  padding-left: calc(24px + env(safe-area-inset-left, 0px));
+  padding-right: calc(24px + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+}
+html[data-ios="1"] .footer {
+  padding-left: calc(24px + env(safe-area-inset-left, 0px));
+  padding-right: calc(24px + env(safe-area-inset-right, 0px));
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+}
+
+/* 5. Floating controls must clear the Home Indicator. */
+html[data-ios="1"] .to-top {
+  right: calc(22px + env(safe-area-inset-right, 0px));
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+}
+
+
+/* 6. Game board page (its own layout, no navbar). */
+html[data-ios="1"] .game-topnav {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: calc(4px + env(safe-area-inset-left, 0px));
+  padding-right: calc(4px + env(safe-area-inset-right, 0px));
+}
+html[data-ios="1"] .wrap {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* 7. iPhone X and later: dynamic viewport height avoids the URL-bar jump.
+      Unsupported engines ignore the declaration and keep 92svh / 92vh. */
+html[data-ios="1"][data-ios-notch="1"] .hero {
+  min-height: 92dvh;
+}
+
+/* 8. Full-screen devices: drop the full-viewport noise layer (feTurbulence
+      + mix-blend-mode). This is the single most expensive decoration on iOS;
+      all other effects are kept so the visual identity stays intact. */
+html[data-ios="1"][data-ios-notch="1"] .fx-grain {
+  display: none !important;
+}
+html[data-ios="1"][data-ios-notch="1"] .fx-aurora i {
+  will-change: auto;
+}
+
+/* 9. Lite tier (v9): iPhones whose panel is small or several generations old.
+      The full-screen shader-like layers and every continuous animation are
+      removed; layout, gradients, cards and navigation stay untouched.
+      Content visibility is never delegated to the enhancement script here,
+      because aesthetic.js short-circuits on this marker. */
+html[data-ios="1"][data-ios-tier="lite"] .fx-aurora,
+html[data-ios="1"][data-ios-tier="lite"] .fx-hero-orb,
+html[data-ios="1"][data-ios-tier="lite"] .fx-progress,
+html[data-ios="1"][data-ios-tier="lite"] .fx-grain,
+html[data-ios="1"][data-ios-tier="lite"] .fx-cursor,
+html[data-ios="1"][data-ios-tier="lite"] .fx-cursor-dot,
+html[data-ios="1"][data-ios-tier="lite"] .fx-nav-pill,
+html[data-ios="1"][data-ios-tier="lite"] .hero-particles {
+  display: none !important;
+}
+html[data-ios="1"][data-ios-tier="lite"] .hero-title,
+html[data-ios="1"][data-ios-tier="lite"] .page-title,
+html[data-ios="1"][data-ios-tier="lite"] .section-title,
+html[data-ios="1"][data-ios-tier="lite"] .hero-caret,
+html[data-ios="1"][data-ios-tier="lite"] .scroll-hint {
+  animation: none !important;
+}
+/* Content-first: reveal elements must stay visible without the enhancement
+   layer, and must never animate blur. */
+html[data-ios="1"][data-ios-tier="lite"] [data-reveal],
+html[data-ios="1"][data-ios-tier="lite"] .section-head {
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  -webkit-transform: none !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+html[data-ios="1"][data-ios-tier="lite"] .hero-eyebrow,
+html[data-ios="1"][data-ios-tier="lite"] .hero-subtitle,
+html[data-ios="1"][data-ios-tier="lite"] .hero-title,
+html[data-ios="1"][data-ios-tier="lite"] .scroll-hint {
+  opacity: 1 !important;
+}
+html[data-ios="1"][data-ios-tier="lite"] .hero-title,
+html[data-ios="1"][data-ios-tier="lite"] .page-title {
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+/* Release compositing hints so the GPU keeps fewer offscreen layers. */
+html[data-ios="1"][data-ios-tier="lite"] [data-reveal],
+html[data-ios="1"][data-ios-tier="lite"] .hero-inner,
+html[data-ios="1"][data-ios-tier="lite"] .navbar,
+html[data-ios="1"][data-ios-tier="lite"] .fx-aurora i {
+  will-change: auto !important;
+}

@@ -40,18 +40,25 @@ console.log('[1/4] Static wiring');
 PAGES.forEach(function (item) {
   var rel = item[0], up = item[1];
   var s = read(rel);
-  var tag = '<script src="' + up + '/compat-detect.js"></script>';
-  var mobile = '<script src="' + up + '/mobile-perf.js"></script>';
+  var tag = '<script src="' + up + '/dist/device.js"></script>';
   var head = s.slice(0, s.indexOf('</head>'));
-  ok(s.indexOf(tag) !== -1, rel + ': missing compat-detect.js');
-  ok(head.indexOf(tag) > -1, rel + ': compat-detect.js must be in <head>');
-  ok(head.indexOf(tag) < head.indexOf(mobile),
-     rel + ': compat-detect.js must precede mobile-perf.js');
-  ok(s.indexOf(up + '/compat-android7.css') !== -1,
-     rel + ': missing compat-android7.css');
+  var cssMatch = /<link rel="stylesheet" href="([^"]*\/dist\/site[^"]*\.css)">/.exec(head);
+  ok(s.indexOf(tag) !== -1, rel + ': missing dist/device.js');
+  ok(head.indexOf(tag) > -1, rel + ': device probe bundle must be in <head>');
+  ok(!!cssMatch, rel + ': missing bundled stylesheet');
+  if (cssMatch) {
+    var cssAbs = path.resolve(ROOT, path.dirname(rel), cssMatch[1]);
+    var cssText = fs.readFileSync(cssAbs, 'utf8');
+    ok(cssText.indexOf('/* layer: compat-android7.css */') !== -1,
+       rel + ': bundle is missing the compat-android7 layer');
+  }
 });
 console.log('  - ' + PAGES.length + ' pages wired');
 
+var deviceBundle = read('assets/dist/device.js');
+ok(deviceBundle.indexOf('/* module: compat-detect.js */') <
+   deviceBundle.indexOf('/* module: mobile-perf.js */'),
+   'assets/dist/device.js: compat-detect must precede mobile-perf');
 var probe = read('assets/compat-detect.js');
 var probeCode = probe.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
 ok(!/(=>|\bconst\b|\blet\b|\?\.|`)/.test(probeCode), 'compat-detect.js must stay ES3-compatible');

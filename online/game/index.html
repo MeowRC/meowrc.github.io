@@ -2,8 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<script src="../../assets/compat-detect.js"></script>
-<script src="../../assets/mobile-perf.js"></script>
+<script src="../../assets/dist/device.js"></script>
 <script>
 /* v8.4 Fix — old-engine capability probe (ES3 only, must sit AFTER <meta charset>).
    Marks <html data-compat="legacy">; the CSS fallback then shows all content
@@ -36,9 +35,7 @@
 <meta name="description" content="MeowRC 在线游戏板块 —— 把数学、创意与对战装进浏览器，在线即玩。">
 <meta name="theme-color" content="#f5a0b8">
 <title>游戏板块 · MeowRC Online</title>
-<link rel="stylesheet" href="../../assets/online-base.css">
-<link rel="stylesheet" href="../../assets/aesthetic.css">
-<link rel="stylesheet" href="../../assets/polish.css">
+
 <style>
   :root{
     --g-pink:#ff5fa2; --g-pink-deep:#ff1f7a;
@@ -106,9 +103,7 @@
   .back:hover{background:var(--accent-wash,var(--g-bg))}
 
   /* 主题切换控件 */
-  
-  
-  
+
   
 
   /* v8.4 老浏览器降级：CSS 变量不可用时 var() 整条声明失效，
@@ -164,11 +159,10 @@
     .btn{min-height:44px;line-height:20px}
   }
 </style>
-<link rel="stylesheet" href="../../assets/glow-fx.css">
-<link rel="stylesheet" href="../../assets/compat-android7.css">
-<link rel="stylesheet" href="../../assets/mobile-perf.css">
-<script src="../../assets/ios-adapt.js"></script>
-<link rel="stylesheet" href="../../assets/ios-adapt.css">
+
+<script src="../../assets/dist/ios.js"></script>
+<link rel="stylesheet" href="../../assets/dist/site-online.css">
+
 </head>
 <body>
 
@@ -247,7 +241,6 @@
   if (document.documentElement.getAttribute('data-compat') === 'legacy') return;
 })();
 </script>
-<script src="../../assets/online-compat.js"></script>
-<script src="../../assets/glow-fx.js"></script>
+<script src="../../assets/dist/app-lite.js"></script>
 </body>
 </html>

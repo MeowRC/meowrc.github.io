@@ -47,18 +47,23 @@ console.log('[1/4] Static wiring');
 PAGES.forEach(function (item) {
   var rel = item[0], up = item[1];
   var s = read(rel);
-  var jsTag = '<script src="' + up + '/mobile-perf.js"></script>';
-  var cssTag = '<link rel="stylesheet" href="' + up + '/mobile-perf.css">';
-  ok(s.indexOf(jsTag) !== -1, rel + ': missing mobile-perf.js');
-  ok(s.indexOf(cssTag) !== -1, rel + ': missing mobile-perf.css');
+  var jsTag = '<script src="' + up + '/dist/device.js"></script>';
+  var appTag = '<script src="' + up + '/dist/app' + (rel === 'index-ie.html' || rel === 'online/game/index.html' ? '-lite' : '') + '.js"></script>';
+  var cssTag = new RegExp('<link rel="stylesheet" href="' + up.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/dist/site[^"]*\\.css">');
+  var cssMatch = s.match(cssTag);
+  ok(s.indexOf(jsTag) !== -1, rel + ': missing dist/device.js');
+  ok(!!cssMatch, rel + ': missing bundled stylesheet');
   var jsAt = s.indexOf(jsTag);
   var headEnd = s.indexOf('</head>');
   var bodyStart = s.indexOf('<body');
-  ok(jsAt > -1 && jsAt < headEnd, rel + ': probe script must be in <head>');
-  ok(jsAt < bodyStart, rel + ': probe script must run before <body> scripts');
-  ok(s.indexOf('glow-fx.js') > jsAt, rel + ': glow-fx.js must load after the probe');
-  ok(s.indexOf(cssTag) > s.indexOf('compat-android7.css'),
-     rel + ': mobile-perf.css must be the last stylesheet');
+  ok(jsAt > -1 && jsAt < headEnd, rel + ': device probe must be in <head>');
+  ok(jsAt < bodyStart, rel + ': device probe must run before <body> scripts');
+  ok(s.indexOf(appTag) > jsAt, rel + ': app bundle must load after the device probe');
+  if (cssMatch) {
+    ok(s.indexOf(cssMatch[0]) < headEnd, rel + ': bundled css must be in <head>');
+    ok(headEnd > 0 && s.lastIndexOf('<link rel="stylesheet"', headEnd) === s.indexOf(cssMatch[0]),
+       rel + ': bundled css must be the last stylesheet');
+  }
 });
 console.log('  - ' + PAGES.length + ' site pages wired');
 

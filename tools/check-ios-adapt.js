@@ -52,22 +52,27 @@ PAGES.forEach(function (item) {
   var headEnd = s.indexOf('</head>');
   var head = s.slice(0, headEnd);
   var vp = head.indexOf('name="viewport"');
-  var jsTag = '<script src="' + up + '/ios-adapt.js"></script>';
-  var cssTag = '<link rel="stylesheet" href="' + up + '/ios-adapt.css">';
+  var jsTag = '<script src="' + up + '/dist/ios.js"></script>';
+  var cssTag = /<link rel="stylesheet" href="([^"]*\/dist\/site[^"]*\.css)">/.exec(head);
   var jsAt = s.indexOf(jsTag);
-  var cssAt = s.indexOf(cssTag);
+  var cssAt = cssTag ? s.indexOf(cssTag[0]) : -1;
 
   ok(vp > -1, rel + ': missing viewport meta');
   ok(/viewport-fit=cover/.test(head), rel + ': viewport-fit=cover missing');
-  ok(jsAt > -1, rel + ': missing ios-adapt.js');
-  ok(cssAt > -1, rel + ': missing ios-adapt.css');
+  ok(jsAt > -1, rel + ': missing dist/ios.js');
+  ok(!!cssTag, rel + ': missing bundled stylesheet');
+  if (cssTag) {
+    var cssAbs = path.resolve(ROOT, path.dirname(rel), cssTag[1]);
+    ok(fs.existsSync(cssAbs) && fs.readFileSync(cssAbs, 'utf8').indexOf('/* layer: ios-adapt.css */') !== -1,
+       rel + ': bundle is missing the ios-adapt layer');
+  }
   /* env() only resolves to real insets after the viewport meta is parsed. */
-  ok(jsAt > vp, rel + ': ios-adapt.js must run AFTER the viewport meta');
-  ok(jsAt < headEnd, rel + ': ios-adapt.js must be in <head>');
-  ok(cssAt > jsAt, rel + ': ios-adapt.css must follow the probe');
-  ok(cssAt < headEnd, rel + ': ios-adapt.css must be in <head>');
+  ok(jsAt > vp, rel + ': ios-adapt probe must run AFTER the viewport meta');
+  ok(jsAt < headEnd, rel + ': ios-adapt probe must be in <head>');
+  ok(cssAt > jsAt, rel + ': bundled css must follow the iOS probe');
+  ok(cssAt < headEnd, rel + ': bundled css must be in <head>');
   ok(head.lastIndexOf('<link rel="stylesheet"') === cssAt,
-     rel + ': ios-adapt.css must be the last stylesheet');
+     rel + ': bundled css must be the last stylesheet');
 });
 console.log('  - ' + PAGES.length + ' site pages wired in correct order');
 
@@ -121,21 +126,12 @@ ok(/data-ios-tier"\)\s*===\s*"lite"/.test(read('assets/aesthetic.js')),
    'aesthetic.js: missing iOS lite-tier short-circuit');
 console.log('  - ' + selectors.length + ' CSS blocks, 0 ungated, 6 safe-area + lite-tier verified');
 
-/* ---------------------------------------------------------------- redirect */
-console.log('[2/4] ppt/1 redirect');
-var redirect = read('ppt/1/index.html');
-var urls = redirect.match(/https?:\/\/[^"\s<]+/g) || [];
-ok(urls.length >= 3, 'ppt/1: expected meta + script + fallback link URLs');
-ok(urls.every(function (u) { return u === NEW_URL; }),
-   'ppt/1: URLs are not all ' + NEW_URL + ' -> ' + urls.join(', '));
-ok(/http-equiv="refresh"/.test(redirect), 'ppt/1: missing meta refresh fallback');
-ok(/location\.replace/.test(redirect), 'ppt/1: missing location.replace');
-ok(/<a href="https?:[^"]+"/.test(redirect), 'ppt/1: missing no-script fallback link');
-ok(redirect.indexOf('shusheng2.mini189.cn') === -1 &&
-   redirect.indexOf('X-Amz-Signature') === -1,
-   'ppt/1: stale signed URL still present');
-ok(redirect.indexOf('glow-fx') === -1, 'ppt/1: redirect page must not load site effects');
-console.log('  - 3 URL occurrences, no stale signed link');
+/* ------------------------------------------------------ removed resources */
+console.log('[2/4] Removed legacy pages');
+['ppt', 'pdf', 'Christmas'].forEach(function (dir) {
+  ok(!fs.existsSync(path.join(ROOT, dir)), dir + '/ should be removed in v11');
+});
+console.log('  - ppt/, pdf/, Christmas/ removed');
 
 /* ------------------------------------------------------------- behavioural */
 console.log('[3/4] Device profile simulation');
@@ -244,4 +240,4 @@ if (failures.length) {
   failures.forEach(function (f) { console.error('  FAIL ' + f); });
   process.exit(1);
 }
-console.log('PASS — iOS safe-area adaptation and ppt/1 redirect are intact.');
+console.log('PASS — iOS safe-area adaptation is intact.');

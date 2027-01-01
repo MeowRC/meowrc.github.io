@@ -4,96 +4,55 @@
 
 ---
 
-## [Unreleased] — 日常性能优化（运行时开销与加载停留）
+## [11] — 架构重写与全站性能优化
 
-**日期**：2026-12-31
-**基线提交**：`ab6325c`（v10.2）
-**类型**：运行时性能优化（视觉与交互不变，零功能变更）
+**日期**：2027-01-01
+**基线**：`e8bb158`
+**发布**：git tag `v11` / GitHub Release `v11`
 
-### 改动
+### 概述
 
-| 文件 | 改动 | 收益 |
+v10.2 之后陆陆续续修了加载停留、主题切换、干净 URL、卡片悬停和首次下滑动效，但这些改动散落在多个提交里，资源引用也还是每个页面单独挂 5～7 个样式表和最多 6 个脚本。v11 把这些收口成一次正式版本：资源改成"分层源码 + 单文件产物"，删掉不再维护的 PPT、PDF、圣诞树页面与旧文档，清理历史功能留下的死样式；页面功能、视觉和兼容范围保持不变。
+
+### 架构：分层源码 + 构建产物
+
+- 源码仍放在 `assets/`（`index*.css`、`online-base.css`、`aesthetic.css`、`polish.css`、`glow-fx.css`、`compat-android7.css`、`mobile-perf.css`、`ios-adapt.css` 及对应 JS），职责不变。
+- 新增 `tools/build-assets.js`，按原来的加载顺序合并出 `assets/dist/`：
+  - CSS：`site.css`、`site-apple.css`、`site-legacy.css`、`site-ie.css`、`site-online.css`、`site-online-ie.css`
+  - JS：`device.js`（兼容探测 + Android 性能档）、`ios.js`、`app.js`（旧引擎回退 + 增强层 + 光效）、`app-lite.js`（不含增强层，供 IE 首页与游戏页使用）
+- 11 个页面统一改为 1 个样式包 + 2～3 个脚本包。首页与在线页外部请求从 13 个降到 4 个，`index-ie` 从 10 个降到 4 个。
+- 变体组合保持原样：`index-ie` 不加载 `aesthetic.js`，游戏页用 `app-lite.js` + `site-online.css`，在线 IE 页不含 `polish.css`。
+
+### 性能与体验修复（合并自 v10.2 之后）
+
+- 加载页最短停留由 3000 / 2600ms 统一为 1800ms，Logo 入场动画完整播完即退场；退场动画与 1400 / 1200ms 的移除时序未动。
+- 标签页隐藏时通过 `html.fx-paused` 暂停装饰动画；回顶光环只在按钮显示时运行，进度条高光只在页面滚动后运行。
+- 卡片悬停不再出现紫色高亮、边框、背景或阴影，只保留位移 / 缩放 / 倾斜反馈；首次下滑进入视口的紫色扫光动画移除。
+- 完全移除明暗主题切换：页面按钮、主题状态脚本、`data-theme` / `prefers-color-scheme` 规则、`.theme-toggle` / `.theme-ctl` 样式全部删除，只保留白色主题与原有亮色样式。
+- 清理干净 URL：`/index.html`、`/index` 统一回到目录路径；Safari / IE / 旧内核分流后用 `history.replaceState` 把地址栏还原为 `/` 或 `/online/`；站内链接改为 `/`、`/#projects`、`/#contact`、`/online/` 这类写法。
+- 页脚新增版本徽标与 Release 图标链接，本次更新为 `v11` 并指向 `releases/tag/v11`。
+
+### 清理无用资源与死代码
+
+- 删除 `ppt/`、`pdf/`、`Christmas/` 与 `docs/` 旧版本文档；README 同步更新，只保留 `docs/v11-更新日志.md` 与 CHANGELOG。
+- 删除历史功能遗留的样式与脚本：`fx-spot`、`fx-sweep`、`fx-flash`、`fxBorderFlow`、`loader-bar` / `barFill` / `barSheen`，以及 `aesthetic.js` 中创建这些节点、写入 `--fx-mx` / `--fx-sx` 变量的代码。
+- 兼容层里对应的 `.fx-spot`、`.fx-sweep`、`.fx-flash`、`.loader-bar` 选择器一并去掉。
+
+### 对比
+
+| 项目 | v10.2 | v11 |
 |---|---|---|
-| `index.html` | 加载页最短停留 `HOLD` 3000 → 1800ms | 与 1.6s `fxLogoIn` 入场动画对齐，首屏可见提前约 1.2s，加载层全屏动画与退出动画占用时长同步缩短；退场动画与移除时序未改 |
-| `index-apple.html` | 加载页停留 3000 → 1800ms | 同上（`logoIn` 1.25s 完整播完），首屏提前约 1.2s |
-| `index-ie.html`、`index-legacy.html` | 加载页停留 2600 → 1800ms | 同上，老旧/IE 变体首屏提前约 0.8s |
-| `assets/aesthetic.js` | 新增 `visibilitychange` 监听，切换 `<html class="fx-paused">`；`initScrollFx` 进度条参数改名并在滚动时切换 `is-active` 类 | 标签页隐藏时暂停全部装饰动画；进度条高光仅在离开页面顶部后运行 |
-| `assets/aesthetic.css` | 新增 `html.fx-paused *`（含伪元素）`animation-play-state: paused !important`；`.to-top::after` 的 `fxRing` 移至 `.to-top.show::after`；`.fx-progress::after` 的 `fxProgSheen` 移至 `.fx-progress.is-active::after` | 消除回顶按钮隐藏期间、顶部静置期间的常驻无限动画；对未运行 `aesthetic.js` 的移动端 / legacy 页面同样生效（不再空转） |
-| `assets/glow-fx.js` | 增加 `data-ios-tier="lite"` 提前返回；`findCard` 从每次 `mousemove` 移至 rAF `flush` 内每帧一次 | 补齐 v9 iOS lite 档门控（避免 lite 机型重新启用 `body::before` / 文字脉冲等持续光效）；高频指针移动时减少 DOM 匹配次数 |
-
-### 影响范围
-
-- 仅涉及根路径 4 个首页变体与共享增强资产（`aesthetic.js/css`、`glow-fx.js`）。
-- 未改动 `Christmas/`、`online/game/hanshuqi/`、`online/*` 业务页与 `ppt/1`、`ppt/2`、`pdf/1` 跳转页。
-- 现代桌面（`data-glow="on"`）、iOS full 档与 Android 移动端的既有渲染预算策略保持不变。
+| 首页外部请求（CSS / JS） | 7 + 6 = 13 | 1 + 3 = 4 |
+| 首页 CSS 体积（gzip） | 16.5 KB | 14.3 KB |
+| 首页 JS 体积（gzip） | 10.6 KB | 10.0 KB |
+| 仓库清理 | — | ppt/、pdf/、Christmas/、旧 docs/ |
 
 ### 验证
 
-- `node --check`：`aesthetic.js`、`glow-fx.js`、`online-compat.js` 均通过；CSS 花括号平衡。
-- 六套回归测试共 **1271 项，0 失败**：`audit-usability`(781)、`check-ios-adapt`(165)、`check-mobile-perf`(100)、`check-glow-fx`(102)、`check-online-compat`(46)、`check-legacy-browser`(77)。
-- Edge headless 实测：首页加载完成后 `#loader` 已移除、`data-glow="on"`、`.fx-aurora` / `.fx-progress` 正常创建、无 `fx-paused` 残留；`visibilitychange` 可正确切换 `fx-paused`。
-- 计算样式核验：`.fx-progress::after` 默认 `animation-name: none`、加 `is-active` 后为 `fxProgSheen`；`.to-top::after` 默认 `none`、加 `show` 后为 `fxRing`；`html.fx-paused` 下两者与 `.fx-aurora i` 均为 `paused`。
-- glow 门控 vm 核验：modern → `on`；iOS lite → 未启用；iOS full → `on`。
-
-### 已知说明
-
-- 加载页最短停留改为 1800ms 属于有意调整（完整保留 Logo 入场动画）；如需更长品牌停留，仅需调整各变体的 `HOLD` / 延时字面量。
-- 本轮未新增 git tag 与 GitHub Release。
-
-### 追加：页脚版本号与 Release 入口（2026-12-31）
-
-- 在 10 个页面的 `.footer` 中新增 `.footer-meta`：显示当前发布版本徽标 `v10.2`，旁附圆形标签图标链接，指向 `https://github.com/MeowRC/meowrc.github.io/releases/tag/v10.2`（新窗口打开并带 `rel="noopener noreferrer"`，含 `aria-label` 与 `title` 可访问名称）。
-- 覆盖页面：`index.html`、`index-apple.html`、`index-ie.html`、`index-legacy.html`、`online/index.html`、`online/index-apple.html`、`online/index-ie.html`、`online/index-legacy.html`、`online/download/index.html`、`online/music/index.html`。
-- 样式写入 `index.css`、`index-apple.css`、`index-legacy.css`、`online-base.css`（跟随主题变量，亮/暗色自动适配）与 `index-ie.css`（IE 不支持 CSS 变量，采用硬编码配色及 `[data-theme=dark]` 覆盖）；仅使用 `inline-block` + `margin`，未引入 flex `gap`/`inset`，无需扩展旧引擎回退。
-- 验证：六套回归 **1281 项，0 失败**；Edge headless 渲染 DOM 核验 `index.html`、`online/index.html`、`online/download/index.html` 页脚均包含版本徽标与 Release 链接；亮/暗色截图核验布局居中、徽标与图标对齐正常。
-- 未改动 `online/game/`（原有页面无 footer 结构）、`Christmas/` 与跳转页。
-
-### 追加：移除明暗自动切换，全站默认白天模式（2026-12-31）
-
-- 移除全部 11 个页面的按时间（`getHours`）与按系统（`prefers-color-scheme`）自动切换逻辑、`setInterval` 轮询及 `visibilitychange` 复查；页面加载时不再自动变为暗色。
-- 默认主题固定为 `light`；各页 `<html data-theme="light">` 保持为初始状态。
-- 手动主题按钮保留：用户主动点击切换亮/暗仍可用并持久化，读写键迁移至 `themePref`（旧键 `theme` / `themeAt` 不再读取，避免历史残留导致首次打开即暗色）；移除 6 小时 TTL 过期后的自动回退。
-- `online/game/index.html`：删除「自动」模式按钮及自动判定逻辑，主题控件只保留「亮 / 暗」，默认亮色；游戏页手动偏好存储键迁移至 `game-theme-pref`。
-- `assets/online-compat.js`（旧引擎回退层）：手动切换写入同步改为 `themePref`。
-- 验证：六套回归 **1280 项，0 失败**（usability 790、iOS 165、mobile 100、glow 102、online 46、legacy 77）；11 个页面行内脚本 `node --check` 全部通过；Edge headless 在当前夜间时段（20:00 后）实测 11 页均渲染 `data-theme="light"`；旧键 `theme=dark` 被忽略仍为亮色，`themePref=dark` 手动偏好可保持暗色，游戏页默认仅「亮/暗」两按钮且 `aria-pressed` 正确。
-
-### 追加：清理首页与站内链接的多余 index 后缀（2027-01-01）
-
-**根因**：① 首页/在线枢纽的 UA 分流脚本在目录 URL（`/`、`/online/`）下判断“当前是否为目标变体”失败，执行 `location.replace('index.html')`，把地址栏改写成 `/index.html`、`/online/index.html`；② GitHub Pages 对 `/index`、`/online/index` 也直接返回对应 `index.html`（200），地址栏保留 `/index`；③ 站内导航/返回链接写死了 `index.html`（如 `../index.html#projects`、`/online/index.html`）。
-
-**调整**：
-- 8 个枢纽页（4 首页变体 + 4 `online/` 变体）分流脚本：目录 URL 默认命中 `index.html` 变体，不再重写成 `/index.html`；访问 `/index.html`、`/index` 时先 `location.replace` 到目录 URL（保留 query/hash）；Safari/IE/旧内核分流到 `index-apple.html` 等变体后，用 `history.replaceState` 将地址栏还原为 `/` 或 `/online/`（不刷新页面，刷新时重新路由）。
-- `online/download/`、`online/music/`、`online/game/` 增加同款 `/index(.html)` → 目录 URL 规范化脚本。
-- 站内链接全部改为干净写法：首页用 `/`，锚点用 `/#projects`、`/#contact`，在线枢纽用 `/online/`；移除 `index.html`、`index-apple.html`、`index-ie.html`、`index-legacy.html` 等站内 href。
-- 无需修改任何服务器配置：GitHub Pages 静态托管天然支持目录 `index.html`（`/`、`/online/` 直接返回对应 index.html 且不改写地址栏），项目内不存在需调整的反向代理/重写配置。
-- `tools/audit-usability.js`：跨页锚点解析支持目录 URL（`/#projects` → `index.html`），并新增「内部链接不得指向 index*.html」「枢纽页须含规范化与 replaceState 掩盖逻辑」回归检查（790 → 820 项）。
-
-**验证**：六套回归合计 **1310 项，0 失败**（usability 820、iOS 165、mobile 100、glow 102、online 46、legacy 77）；11 页 40 段行内脚本语法通过；路由逻辑沙箱单元测试 21 组场景全部通过（现代 `/` 不跳转、`/index.html` 与 `/index` → `/`、`/online/index` → `/online/`、Safari/IE/legacy 分流与回填 `/` `/online/`、query/hash 保留）；本地模拟 GitHub Pages `/index` 行为的服务上抓取 7 个唯一站内链接全部 200 且无 index 后缀。已知限制：不支持 `history.replaceState` 的极老浏览器（如 IE9）在变体分流后地址栏仍显示变体文件名，但页面与链接访问不受影响。
-
-### 追加：移除卡片悬停的紫色高亮 / 边框 / 背景 / 阴影（2027-01-01）
-
-- **路由与光效层**：`assets/glow-fx.css` 删除卡片跟随指针的径向高亮背景（亮/暗两套）与悬停辉光阴影；`glow-fx.js` 移除卡片命中追踪与 `--gx/--gy` 写入，仅保留页面级指针光晕（减少每帧布局读取）。`assets/aesthetic.css` 移除 `[data-fx]:hover>.fx-spot` 紫色径向高亮、`[data-fx]:hover` 流光边框/底色/阴影、悬停图标光晕以及 3D 倾斜时的紫色投影（保留倾斜位移反馈）。
-- **基础样式层**：`index.css` / `index-apple.css` / `index-ie.css` / `index-legacy.css` 的 `.card:hover` 仅保留位移（`translateY` / `top`），去除 `border-color` 与 `box-shadow`；移除 `.post:hover::before`、`.project:hover::after`、`.post:hover .post-title` 的悬停紫色强调条与标题变色；`.project:hover .icon-badge/project-icon`、`.contact-row:hover .icon-badge/contact-icon` 仅保留缩放/旋转，去除粉色投影。`online-base.css` 的 `.dl-card:hover`、`.hub-card:hover` 同样仅保留位移，移除 `.dl-card:hover::before`、`.hub-card:hover::after` 强调条、边框与阴影；`hub-go` 箭头位移保留。
-- **其他层**：`polish.css` 删除 `article.card:hover,.card:hover` 的大阴影规则；`online/game/index.html` 内联 `.card:hover` 去除阴影与边框。
-- **回归**：`tools/audit-usability.js` 新增卡片悬停断言（跨 8 个样式文件与游戏页：`.card/.dl-card/.hub-card` 悬停规则不得出现 `box-shadow/border-color/background/color`，且强调条、标题变色、`fx-spot`、glow 卡片光晕不得回归），检查项 820 → 853。
-
-**验证**：六套回归合计 **1343 项，0 失败**（usability 853、iOS 165、mobile 100、glow 102、online 46、legacy 77）；全部 CSS 花括号平衡、`glow-fx.js` 语法检查通过；静态扫描确认卡片悬停仅剩位移/缩放/旋转与链接下划线等非紫色反馈，默认外观与点击/焦点/光标反馈不变。
-
-### 追加：移除卡片首次下滑进入视口时的紫色扫光动画（2027-01-01）
-
-- 根因：卡片首次滚动进入视口时 `IntersectionObserver` 加上 `.fx-in`，`aesthetic.css` 的 `.fx-on [data-fx].fx-in .fx-sweep` 及其 `::before` 触发 `fxSweepOnce` + `fxSweepMove`——一条紫色渐变高光从左向右斜向扫过卡片。
-- 调整：`assets/aesthetic.css` 删除 `fxSweepOnce` / `fxSweepMove` 关键帧、两条扫光动画规则及 `.fx-sweep::before` 渐变层（保留不可见占位规则以兼容缓存旧脚本）；`assets/aesthetic.js` 的 `initSweep` 不再向卡片插入 `.fx-sweep` 节点，仅保留 `data-fx` 属性。
-- 保留：卡片默认外观、进入视口的子元素淡入上移（`fxChildIn`）、后续滚动视差、3D 倾斜、点击涟漪、焦点与链接反馈均不变。
-- 回归：`tools/audit-usability.js` 新增断言（扫光关键帧、扫光动画规则、渐变层、JS 扫光节点均不得存在），检查项 853 → 857；六套回归合计 **1347 项，0 失败**。
-
-### 追加：完全移除明暗主题切换，仅保留统一白色主题（2027-01-01）
-
-- **页面与按钮**：11 个站点页面移除 `<html data-theme="light">`、导航栏主题切换按钮（`#themeToggle` / `.theme-toggle` 及日/月图标）与在线游戏页的「亮/暗」控件（`.theme-ctl`、`#metaTheme`），同步移除各页内联主题状态脚本与手动切换事件处理、`online/game` 底部主题脚本（保留其旧引擎守卫）。
-- **旧引擎回退层**：`assets/online-compat.js` 删除 `initTheme` 主题切换逻辑与调用，仅保留内容可见性、展开卡片、移动菜单、回到顶部等回退功能。
-- **增强脚本**：`assets/aesthetic.js` 删除 `initThemeFlash` 主题切换闪光/旋转特效；`glow-fx.js` 等其余脚本无主题状态依赖。
-- **样式层**：全部 CSS 通过选择器过滤移除 `[data-theme=dark]` 暗色规则、`[data-theme=dark]` 变量覆写、`.theme-toggle` / `.theme-ctl` / `.icon-sun` / `.icon-moon` 规则（涉及 `index.css`、`index-apple.css`、`index-ie.css`、`index-legacy.css`、`online-base.css`、`aesthetic.css`、`glow-fx.css`、`polish.css`、`mobile-perf.css`、`ios-adapt.css`、`compat-android7.css` 及 `online/game` 内联样式）；删除暗色专用变量 `--pl-ring-dark`，保留亮色基础变量、背景、边框、阴影与交互状态。
-- **回归**：`tools/audit-usability.js` 新增主题残留断言（页面 / 样式 / 脚本不得再含 `data-theme`、`theme-toggle`、`theme-ctl`、`themeToggle`、`themePref`、`data-mode`、`prefers-color-scheme` 等），移除已废弃的 `#themeToggle`、`data-mode` 检查；`check-online-compat.js`、`check-mobile-perf.js` 同步清理主题测试元素与日志。检查项 857 → 859。
-- **验证**：六套回归合计 **1349 项，0 失败**（usability 859、iOS 165、mobile 100、glow 102、online 46、legacy 77）；11 页 35 段行内脚本及共享脚本语法检查通过；运行时文件扫描主题相关残留为 0；亮色 navbar/card/footer/selection/焦点环等基础样式规则保留。
+- 六套回归共 **1227 项，0 失败**：usability 708、iOS 172、mobile 111、glow 110、online 48、legacy 78。
+- 6 个 CSS 产物花括号平衡；页面引用的产物均存在且包含对应源码层（如 `glow-fx.css`、`ios-adapt.css`、`compat-android7.css`），避免改了源码忘打包。
+- 11 个页面行内脚本语法检查通过，`aesthetic.js`、`online-compat.js`、`glow-fx.js` 通过 `node --check`。
+- 已知限制：修改 `assets/` 源码后需运行 `node tools/build-assets.js` 再提交；`online/game/hanshuqi/` 函数棋本体未改动。
 
 ---
 

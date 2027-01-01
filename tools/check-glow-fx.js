@@ -35,9 +35,6 @@ var PAGES = [
 ];
 /* Pages intentionally excluded: pure redirects + the 34 MB canvas game. */
 var EXCLUDED = [
-  'pdf/1/index.html',
-  'ppt/1/index.html',
-  'ppt/2/index.html',
   'online/game/hanshuqi/index.html',
   'online/game/hanshuqi/legacy.html'
 ];
@@ -56,11 +53,17 @@ console.log('[1/3] Static checks');
 PAGES.forEach(function (item) {
   var rel = item[0], up = item[1];
   var s = read(rel);
-  var cssTag = '<link rel="stylesheet" href="' + up + '/glow-fx.css">';
-  var jsTag = '<script src="' + up + '/glow-fx.js"></script>';
-  ok(s.indexOf(cssTag) !== -1, rel + ': missing glow-fx.css link');
-  ok(s.indexOf(jsTag) !== -1, rel + ': missing glow-fx.js script');
-  ok(s.indexOf(cssTag) < s.indexOf('</head>'), rel + ': css link must be in <head>');
+  var appFile = rel === 'online/game/index.html' || rel === 'index-ie.html' ? 'app-lite.js' : 'app.js';
+  var jsTag = '<script src="' + up + '/dist/' + appFile + '"></script>';
+  var cssMatch = /<link rel="stylesheet" href="([^"]*\/dist\/site[^"]*\.css)">/.exec(s);
+  ok(!!cssMatch, rel + ': missing bundled stylesheet');
+  ok(s.indexOf(jsTag) !== -1, rel + ': missing bundled runtime');
+  if (cssMatch) {
+    var cssAbs = path.resolve(ROOT, path.dirname(rel), cssMatch[1]);
+    ok(fs.existsSync(cssAbs) && fs.readFileSync(cssAbs, 'utf8').indexOf('/* layer: glow-fx.css */') !== -1,
+       rel + ': bundle is missing the glow-fx layer');
+    ok(s.indexOf(cssMatch[0]) < s.indexOf('</head>'), rel + ': css link must be in <head>');
+  }
   ok(s.indexOf(jsTag) > s.lastIndexOf('<body'), rel + ': script must be in <body>');
   ok(s.lastIndexOf(jsTag) < s.indexOf('</body>'), rel + ': script must precede </body>');
 });
@@ -68,7 +71,8 @@ console.log('  - ' + PAGES.length + ' site pages wired');
 
 EXCLUDED.forEach(function (rel) {
   var s = read(rel);
-  ok(s.indexOf('glow-fx') === -1, rel + ': redirect/game page must NOT load glow-fx');
+  ok(s.indexOf('glow-fx') === -1 && s.indexOf('/dist/app') === -1,
+     rel + ': excluded game page must NOT load glow-fx / app bundle');
 });
 console.log('  - ' + EXCLUDED.length + ' intentionally excluded pages confirmed');
 

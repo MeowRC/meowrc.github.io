@@ -52,13 +52,12 @@ var GUARD_RE = /if \(document\.documentElement\.getAttribute\('data-compat'\) ==
 PAGES.forEach(function (rel) {
   var s = read(rel);
   ok(s.indexOf('data-compat') !== -1, rel + ': missing capability probe');
-  ok(/src="[^"]*online-compat\.js"/.test(s), rel + ': missing compat script tag');
+  ok(/src="[^"]*dist\/app(?:-lite)?\.js"/.test(s), rel + ': missing bundled app runtime');
   ok(GUARD_RE.test(s), rel + ': missing legacy guard in enhancement script');
   ok(s.indexOf('data-compat') > s.indexOf('charset'),
      rel + ': capability probe must sit after <meta charset>');
-  ok(s.indexOf('online-compat.js"></script>') < s.indexOf('</body>') ||
-     /src="[^"]*online-compat\.js"><\/script>\s*<\/body>/.test(s),
-     rel + ': compat script must be inside <body>');
+  ok(/dist\/app(?:-lite)?\.js"><\/script>\s*<\/body>/.test(s),
+     rel + ': app bundle must be inside <body>');
   console.log('  - ' + rel + ' checked');
 });
 
@@ -72,6 +71,16 @@ ok(/data-compat"\)\s*===\s*"legacy"/.test(aesthetic),
    'aesthetic.js: missing old-engine guard');
 console.log('  - assets/aesthetic.js guard checked');
 
+var appBundle = read('assets/dist/app.js');
+ok(appBundle.indexOf('/* module: online-compat.js */') !== -1 &&
+   appBundle.indexOf('/* module: aesthetic.js */') !== -1 &&
+   appBundle.indexOf('/* module: glow-fx.js */') !== -1,
+   'assets/dist/app.js: missing expected modules');
+var liteBundle = read('assets/dist/app-lite.js');
+ok(liteBundle.indexOf('/* module: online-compat.js */') !== -1 &&
+   liteBundle.indexOf('/* module: glow-fx.js */') !== -1 &&
+   liteBundle.indexOf('/* module: aesthetic.js */') === -1,
+   'assets/dist/app-lite.js: unexpected module composition');
 var compat = read('assets/online-compat.js');
 /* Comments deliberately name the forbidden APIs, so strip them first. */
 var compatCodeOnly = compat

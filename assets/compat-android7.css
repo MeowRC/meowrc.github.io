@@ -29,7 +29,6 @@
 /* 1b. min()/max() — Chrome 79+/EdgeHTML never. A dropped width declaration
        collapses the loader bar and the footer ornament. */
 @supports not (width: min(1px, 2px)) {
-  .loader-bar     { width: 220px; max-width: 60vw; }
   .footer::before { width: 82%; max-width: 460px; }
 }
 
@@ -65,9 +64,9 @@
       declarations the fixed navbar loses its position entirely and the
       decorative layers collapse to auto-positioned boxes. */
 @supports not (inset: 0) {
-  #loader, .loader-bar>i::after, .hero::before, .hero::after,
+  #loader, .hero::before, .hero::after,
   .hero-particles, .page-hero::before, .page-hero::after,
-  .fx-grain, .fx-spot, .fx-sweep, .fx-progress::after {
+  .fx-grain, .fx-progress::after {
     top: 0; left: 0; right: 0; bottom: 0;
   }
   .navbar { top: 0; left: 0; right: 0; bottom: auto; }

@@ -23,9 +23,7 @@ var PAGES = [
   'online/index-legacy.html', 'online/download/index.html',
   'online/music/index.html', 'online/game/index.html'
 ];
-var REDIRECT_PAGES = [
-  'pdf/1/index.html', 'ppt/1/index.html', 'ppt/2/index.html'
-];
+var REDIRECT_PAGES = [];
 
 var errors = [];
 var warnings = [];
@@ -159,10 +157,10 @@ PAGES.forEach(function (rel) {
   });
 
   /* 8. Visible-content regressions */
-  ok(s.indexOf('data-reveal') === -1 || /online-compat\.js/.test(s),
-     rel, 'has [data-reveal] but no legacy fallback script');
-  ok(/glow-fx\.css/.test(s), rel, 'missing glow-fx.css');
-  ok(/glow-fx\.js/.test(s), rel, 'missing glow-fx.js');
+  ok(s.indexOf('data-reveal') === -1 || /dist\/app(?:-lite)?\.js/.test(s),
+     rel, 'has [data-reveal] but no legacy fallback runtime');
+  ok(/dist\/site[^"]*\.css/.test(s), rel, 'missing bundled stylesheet');
+  ok(/dist\/app(?:-lite)?\.js/.test(s), rel, 'missing bundled runtime script');
   ok(s.indexOf('>??<') === -1, rel, 'placeholder "??" text left in visible content');
 });
 console.log('  - ' + PAGES.length + ' site pages audited');
@@ -273,8 +271,15 @@ var a7 = read('assets/compat-android7.css');
   ok(a7.indexOf(item[0]) !== -1, 'assets/compat-android7.css',
      'missing ' + item[1]);
 });
+['site.css', 'site-apple.css', 'site-legacy.css', 'site-ie.css',
+ 'site-online.css', 'site-online-ie.css'].forEach(function (f) {
+  var b = read('assets/dist/' + f);
+  ok(b.split('{').length === b.split('}').length, 'assets/dist/' + f + ': unbalanced braces');
+  ok(b.indexOf('/* layer: compat-android7.css */') !== -1,
+     'assets/dist/' + f + ': missing compat-android7 layer');
+});
 PAGES.forEach(function (rel) {
-  ok(/compat-android7\.css/.test(read(rel)), rel, 'missing Android 7 compatibility stylesheet');
+  ok(/dist\/site[^"]*\.css/.test(read(rel)), rel, 'missing bundled stylesheet');
 });
 
 /* Evaluate the real isModern() under an Android 7 / Chrome 51 capability set. */

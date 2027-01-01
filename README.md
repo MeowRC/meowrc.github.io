@@ -34,7 +34,7 @@
 | ↳ `online/download/` | 下载与工具合集 |
 | ↳ `online/music/` | 音乐相关的在线内容 |
 | ↳ `online/game/` | 小游戏合集（如「函数棋」） |
-| 🎨 **`assets/`** | 样式与脚本等静态资源（含按页外置的 `index*.css` 与共享的 `online-base.css`） |
+| 🎨 **`assets/`** | 分层样式/脚本源码；`assets/dist/` 为构建后的单文件产物，由 `tools/build-assets.js` 生成 |
 | 🧭 **多入口兼容** | `index.html` / `index-apple.html` / `index-legacy.html` / `index-ie.html`，针对不同浏览器做了分流 |
 
 ### 🎮 在线分区
@@ -51,15 +51,10 @@
 
 ### 📑 文档
 
-- 设备适配说明（断点体系、触摸 / 指针适配、减少动态效果、多浏览器变体降级与性能优化）随每次 Release 发布，详见 GitHub Releases 的发布说明。
-- [v8.4 Fix 更新报告](docs/v8.4-Fix-更新报告.md)：在线页分项目入口在老版本浏览器上不可见的问题定位、根因分析与分层修复。
-- [v8.5 更新日志](docs/v8.5-更新日志.md)：全站条件式光效（仅现代高性能设备启用）与设备门控规则。
-- [v8.6 更新日志](docs/v8.6-更新日志.md)：主页 "MeowRc" 标题修复、全站可用性检测（650 项）与 Android 7+ 兼容支持。
-- [v8.7 移动端性能优化](docs/v8.7-移动端性能优化.md)：安卓设备的条件式渲染预算、瓶颈分析与实测对比。
-- [v8.8 iOS 适配与跳转更新](docs/v8.8-iOS适配与跳转更新.md)：iPhone X+ 安全区适配与 `/ppt/1` 跳转地址更新。
-- [v9 全设备适配总览](docs/v9-设备适配总览.md)：iOS 渲染分档（lite/full）与全站设备支持矩阵、历次适配演进。
-- [v10 兼容性修复日志](docs/v10-兼容性修复日志.md)：Edge 2019 / 旧 Chrome 排版修复与全站可用性核验。
-- [v10.1 圣诞页性能优化日志](docs/v10.1-圣诞页性能优化日志.md)：加载链路、模块预取与渲染开销优化。
+- 更新日志统一见 [CHANGELOG.md](CHANGELOG.md) 与 [GitHub Releases](https://github.com/MeowRC/meowrc.github.io/releases)。
+- [v11 更新日志](docs/v11-更新日志.md)：资源管线重写（分层源码 + `assets/dist/` 单文件产物）、请求数优化与无用资源清理。
+- 修改 `assets/` 下的样式或脚本后，执行 `node tools/build-assets.js` 重新生成 `assets/dist/` 产物。
+- 回归检查：`node tools/audit-usability.js` 等六套脚本位于 `tools/`，共 1227 项检查。
 
 ### 🙏 致谢
 
