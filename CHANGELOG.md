@@ -79,6 +79,13 @@
 
 **验证**：六套回归合计 **1343 项，0 失败**（usability 853、iOS 165、mobile 100、glow 102、online 46、legacy 77）；全部 CSS 花括号平衡、`glow-fx.js` 语法检查通过；静态扫描确认卡片悬停仅剩位移/缩放/旋转与链接下划线等非紫色反馈，默认外观与点击/焦点/光标反馈不变。
 
+### 追加：移除卡片首次下滑进入视口时的紫色扫光动画（2027-01-01）
+
+- 根因：卡片首次滚动进入视口时 `IntersectionObserver` 加上 `.fx-in`，`aesthetic.css` 的 `.fx-on [data-fx].fx-in .fx-sweep` 及其 `::before` 触发 `fxSweepOnce` + `fxSweepMove`——一条紫色渐变高光从左向右斜向扫过卡片。
+- 调整：`assets/aesthetic.css` 删除 `fxSweepOnce` / `fxSweepMove` 关键帧、两条扫光动画规则及 `.fx-sweep::before` 渐变层（保留不可见占位规则以兼容缓存旧脚本）；`assets/aesthetic.js` 的 `initSweep` 不再向卡片插入 `.fx-sweep` 节点，仅保留 `data-fx` 属性。
+- 保留：卡片默认外观、进入视口的子元素淡入上移（`fxChildIn`）、后续滚动视差、3D 倾斜、点击涟漪、焦点与链接反馈均不变。
+- 回归：`tools/audit-usability.js` 新增断言（扫光关键帧、扫光动画规则、渐变层、JS 扫光节点均不得存在），检查项 853 → 857；六套回归合计 **1347 项，0 失败**。
+
 ---
 
 ## [10.2] — 全站页面统一美化（Skill: UI Optimizer Team）

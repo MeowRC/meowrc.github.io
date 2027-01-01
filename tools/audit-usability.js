@@ -365,6 +365,15 @@ ok(aesCss.indexOf('[data-fx]:hover') === -1,
    'assets/aesthetic.css: data-fx hover colour/shadow still present');
 ok(/\[data-fx-tilt\]\.fx-tilting\{will-change:transform\}/.test(aesCss),
    'assets/aesthetic.css: fx-tilting hover shadow must be removed');
+/* First-scroll card reveal must not play the purple left-to-right sweep. */
+ok(aesCss.indexOf('fxSweepOnce') === -1 && aesCss.indexOf('fxSweepMove') === -1,
+   'assets/aesthetic.css: first-reveal card sweep keyframes still present');
+ok(!/\.fx-on \[data-fx\]\.fx-in \.fx-sweep/.test(aesCss),
+   'assets/aesthetic.css: first-reveal card sweep animation rule still present');
+ok(aesCss.indexOf('.fx-sweep::before') === -1,
+   'assets/aesthetic.css: sweep gradient overlay still present');
+ok(read('assets/aesthetic.js').indexOf('fx-sweep') === -1,
+   'assets/aesthetic.js: sweep span is still created on cards');
 var glowCss = read('assets/glow-fx.css');
 ok(!/html\[data-glow="on"\][^{}]*\.(?:card|dl-card|hub-card|project|post|contact)[^{}]*\{[^}]*background-image/.test(glowCss),
    'assets/glow-fx.css: card pointer halo still present');
